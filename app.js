@@ -139,6 +139,20 @@ const dualRoute = document.getElementById("dualRoute");
 const routeColumnsHead = document.getElementById("routeColumnsHead");
 const mapContainer = document.getElementById("mapContainer");
 
+function triggerTrainPositionFadeIn() {
+  if (dualRoute) {
+    dualRoute.classList.remove("fade-in-ready");
+    void dualRoute.offsetWidth;
+    dualRoute.classList.add("fade-in-ready");
+  }
+  const markers = document.getElementById("mapMarkers");
+  if (markers) {
+    markers.classList.remove("fade-in-ready");
+    void markers.offsetWidth;
+    markers.classList.add("fade-in-ready");
+  }
+}
+
 // 表示切替（リスト ↔ 地図）
 function setPositionDisplayMode(mode) {
   positionDisplayMode = mode;
@@ -148,6 +162,7 @@ function setPositionDisplayMode(mode) {
     if (dualRoute) dualRoute.hidden = false;
     if (routeColumnsHead) routeColumnsHead.style.display = "grid";
     if (mapContainer) mapContainer.hidden = true;
+    triggerTrainPositionFadeIn();
     if (selectedStation) setTimeout(() => scrollToSelectedStation(false), 80);
   } else {
     toggleMapBtn?.classList.add("active");
@@ -162,6 +177,7 @@ function setPositionDisplayMode(mode) {
     setTimeout(() => {
       resetSimpleMapToRoute();
       renderSimpleMap();
+      triggerTrainPositionFadeIn();
     }, 80);
   }
 }
@@ -192,11 +208,12 @@ function setView(i){
   updateDynamicBg(currentView);
 
   if(currentView===0){
+    triggerTrainPositionFadeIn();
     if(positionDisplayMode==="list" && selectedStation) setTimeout(()=>scrollToSelectedStation(false),80);
     if(positionDisplayMode==="map"){
       const scroller = document.getElementById("positionScroller");
       if (scroller) scroller.scrollTo({ top: 0, behavior: "auto" });
-      setTimeout(()=>{ resetSimpleMapToRoute(); renderSimpleMap(); },80);
+      setTimeout(()=>{ resetSimpleMapToRoute(); renderSimpleMap(); triggerTrainPositionFadeIn(); },80);
     }
   }
   if(currentView===1){
@@ -292,6 +309,9 @@ function selectStation(name){
       renderSimpleMap();
     }
 
+    // 列車の位置情報もふわっとフェードイン開始
+    triggerTrainPositionFadeIn();
+
     gate?.classList.add("gate-leaving");
     requestAnimationFrame(()=>{
       requestAnimationFrame(()=>positionView?.classList.add("view-arriving-active"));
@@ -341,7 +361,7 @@ function renderDualRoute(){
     });
     const left=at.filter(t=>routeSide(t)==="up");
     const right=at.filter(t=>routeSide(t)==="down");
-    h+=`<div class="route-node ${s.name===selectedStation?"selected":""}" data-station="${s.name}">
+    h+=`<div class="route-node ${s.name===selectedStation?"selected":""}" data-station="${s.name}" style="--node-index:${i}">
       <div class="side left">${left.map(trainChip).join("")}</div>
       <button class="center-station" data-station-button="${s.name}"><i></i><strong>${s.name}</strong></button>
       <div class="side right">${right.map(trainChip).join("")}</div>
@@ -536,12 +556,12 @@ function renderRouteAndMarkers(){
     });
   });
 
-  markers.innerHTML=loadedTrains.map(t=>{
+  markers.innerHTML=loadedTrains.map((t,idx)=>{
     const p=mapScreenPoint(t.latitude,t.longitude);
     const side=routeSide(t);
     const icon=side==="up"?"./assets/student_train.gif?v=40":"./assets/student_train.gif?v=40";
     const label=t.operationalState==="出発待ち" ? `出発待ち ${t.inferredDeparture||""}`.trim() : t.id;
-    return `<button class="simple-train-marker" data-train="${t.id}" style="left:${p.x}px;top:${p.y}px">
+    return `<button class="simple-train-marker" data-train="${t.id}" style="left:${p.x}px;top:${p.y}px;--marker-index:${idx}">
       <img src="${icon}" alt="${t.id}">
       <span>${label}</span>
     </button>`;
@@ -761,7 +781,6 @@ function hideSplashScreen() {
 }
 
 async function init(){
-  // ロード画面を0.8秒（800ms）表示してから消す
   setTimeout(hideSplashScreen, 800);
 
   try {
