@@ -783,7 +783,7 @@ function hideSplashScreen() {
 }
 
 async function init(){
-  setTimeout(hideSplashScreen, 800);
+  setTimeout(hideSplashScreen, 800.1);
 
   try {
     if (typeof loadTrainData === "function") {
