@@ -138,25 +138,8 @@ const dualRoute = document.getElementById("dualRoute");
 const routeColumnsHead = document.getElementById("routeColumnsHead");
 const mapContainer = document.getElementById("mapContainer");
 
-/* 駅選択ボタンを順番にフェードインさせる */
-function triggerStationButtonsFadeIn(delayOffset = 0.25) {
-  const grid = document.getElementById("stationGrid");
-  if (!grid) return;
-  const btns = [...grid.querySelectorAll(".station-pick-btn")];
-  grid.classList.remove("fade-in-ready");
-  grid.classList.add("fade-in-wait");
-  btns.forEach((btn, i) => {
-    btn.style.animationDelay = `${(delayOffset + i * 0.055).toFixed(3)}s`;
-  });
-  void grid.offsetWidth;
-  requestAnimationFrame(() => {
-    grid.classList.remove("fade-in-wait");
-    grid.classList.add("fade-in-ready");
-  });
-}
-
-/* 列車の位置情報（路線リスト・地図マーカー）を順番にフェードインさせる */
-function triggerTrainPositionFadeIn(delayOffset = 0.2) {
+/* 駅選択画面 → 列車位置画面への遷移時専用フェードイン */
+function triggerTrainPositionFadeIn(delayOffset = 0.25) {
   if (dualRoute) {
     const nodes = [...dualRoute.querySelectorAll(".route-node")];
     dualRoute.classList.remove("fade-in-ready");
@@ -200,7 +183,6 @@ function setPositionDisplayMode(mode) {
     if (dualRoute) dualRoute.hidden = false;
     if (routeColumnsHead) routeColumnsHead.style.display = "grid";
     if (mapContainer) mapContainer.hidden = true;
-    triggerTrainPositionFadeIn(0.05);
     if (selectedStation) setTimeout(() => scrollToSelectedStation(false), 80);
   } else {
     toggleMapBtn?.classList.add("active");
@@ -215,7 +197,6 @@ function setPositionDisplayMode(mode) {
     setTimeout(() => {
       resetSimpleMapToRoute();
       renderSimpleMap();
-      triggerTrainPositionFadeIn(0.05);
     }, 80);
   }
 }
@@ -246,12 +227,11 @@ function setView(i){
   updateDynamicBg(currentView);
 
   if(currentView===0){
-    triggerTrainPositionFadeIn(0.05);
     if(positionDisplayMode==="list" && selectedStation) setTimeout(()=>scrollToSelectedStation(false),80);
     if(positionDisplayMode==="map"){
       const scroller = document.getElementById("positionScroller");
       if (scroller) scroller.scrollTo({ top: 0, behavior: "auto" });
-      setTimeout(()=>{ resetSimpleMapToRoute(); renderSimpleMap(); triggerTrainPositionFadeIn(0.05); },80);
+      setTimeout(()=>{ resetSimpleMapToRoute(); renderSimpleMap(); },80);
     }
   }
   if(currentView===1){
@@ -271,7 +251,6 @@ function showGate(){
   if (bottomNav) bottomNav.hidden=true;
   if (stationFab) stationFab.hidden=true;
   updateDynamicBg("gate");
-  triggerStationButtonsFadeIn(0.05);
 }
 
 function stationButtonHTML(s){
@@ -284,7 +263,6 @@ function renderStationGrid(){
   if (typeof stations === "undefined") return;
   const e=document.getElementById("stationGrid");
   if (e) {
-    e.classList.add("fade-in-wait");
     e.innerHTML=stations.map(s=>stationButtonHTML(s)).join("");
     e.querySelectorAll("[data-station]").forEach(b=>b.addEventListener("click",()=>selectStation(b.dataset.station)));
   }
@@ -318,7 +296,7 @@ function selectStation(name){
 
   if(gate && gate.hidden) return;
 
-  // 0.15秒だけ青色のボタンを表示してから切り替え
+  // 0.15秒だけ青色のボタンを表示してから、列車位置画面へフェードイン切替
   setTimeout(()=>{
     if (bottomNav) bottomNav.hidden=false;
     if (stationFab) stationFab.hidden=false;
@@ -340,7 +318,7 @@ function selectStation(name){
       renderSimpleMap();
     }
 
-    // 画面が見え始める0.25秒後から駅・列車を順番にフェードイン
+    // 駅選択画面 → 列車位置の遷移時のみフェードイン実行
     triggerTrainPositionFadeIn(0.25);
 
     gate?.classList.add("gate-leaving");
@@ -800,11 +778,7 @@ function hideSplashScreen() {
   if (s) {
     s.classList.add("hide");
     document.body.classList.remove("splash-active");
-    // ロード画面が消え始めて画面が見えてくるタイミングから駅ボタンを順番にフェードイン
-    triggerStationButtonsFadeIn(0.3);
     setTimeout(() => s.remove(), 1250);
-  } else {
-    triggerStationButtonsFadeIn(0.1);
   }
 }
 
