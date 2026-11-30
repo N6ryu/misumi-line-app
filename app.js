@@ -29,7 +29,7 @@ const menuSpotData = {
   }
 };
 
-/* 各駅の周辺情報データ（image に assets 内の写真パスを指定） */
+/* 各駅の周辺情報データ */
 const stationAreaInfo = {
   "三角": {
     image: "./assets/spot-misumi.jpg",
@@ -96,7 +96,6 @@ const stationAreaInfo = {
   }
 };
 
-/* 各メニューのカード文面を更新する関数 */
 function updateMenuSpotCards() {
   const setIfExist = (id, text) => {
     const el = document.getElementById(id);
@@ -139,17 +138,56 @@ const dualRoute = document.getElementById("dualRoute");
 const routeColumnsHead = document.getElementById("routeColumnsHead");
 const mapContainer = document.getElementById("mapContainer");
 
-function triggerTrainPositionFadeIn() {
+/* 駅選択ボタンを順番にフェードインさせる */
+function triggerStationButtonsFadeIn(delayOffset = 0.25) {
+  const grid = document.getElementById("stationGrid");
+  if (!grid) return;
+  const btns = [...grid.querySelectorAll(".station-pick-btn")];
+  grid.classList.remove("fade-in-ready");
+  grid.classList.add("fade-in-wait");
+  btns.forEach((btn, i) => {
+    btn.style.animationDelay = `${(delayOffset + i * 0.055).toFixed(3)}s`;
+  });
+  void grid.offsetWidth;
+  requestAnimationFrame(() => {
+    grid.classList.remove("fade-in-wait");
+    grid.classList.add("fade-in-ready");
+  });
+}
+
+/* 列車の位置情報（路線リスト・地図マーカー）を順番にフェードインさせる */
+function triggerTrainPositionFadeIn(delayOffset = 0.2) {
   if (dualRoute) {
+    const nodes = [...dualRoute.querySelectorAll(".route-node")];
     dualRoute.classList.remove("fade-in-ready");
+    dualRoute.classList.add("fade-in-wait");
+    nodes.forEach((node, i) => {
+      const nodeDelay = delayOffset + i * 0.06;
+      node.style.animationDelay = `${nodeDelay.toFixed(3)}s`;
+      node.querySelectorAll(".track-train").forEach((train, tIdx) => {
+        train.style.animationDelay = `${(nodeDelay + 0.14 + tIdx * 0.05).toFixed(3)}s`;
+      });
+    });
     void dualRoute.offsetWidth;
-    dualRoute.classList.add("fade-in-ready");
+    requestAnimationFrame(() => {
+      dualRoute.classList.remove("fade-in-wait");
+      dualRoute.classList.add("fade-in-ready");
+    });
   }
+
   const markers = document.getElementById("mapMarkers");
   if (markers) {
+    const items = [...markers.querySelectorAll(".simple-train-marker")];
     markers.classList.remove("fade-in-ready");
+    markers.classList.add("fade-in-wait");
+    items.forEach((item, i) => {
+      item.style.animationDelay = `${(delayOffset + 0.1 + i * 0.08).toFixed(3)}s`;
+    });
     void markers.offsetWidth;
-    markers.classList.add("fade-in-ready");
+    requestAnimationFrame(() => {
+      markers.classList.remove("fade-in-wait");
+      markers.classList.add("fade-in-ready");
+    });
   }
 }
 
@@ -162,7 +200,7 @@ function setPositionDisplayMode(mode) {
     if (dualRoute) dualRoute.hidden = false;
     if (routeColumnsHead) routeColumnsHead.style.display = "grid";
     if (mapContainer) mapContainer.hidden = true;
-    triggerTrainPositionFadeIn();
+    triggerTrainPositionFadeIn(0.05);
     if (selectedStation) setTimeout(() => scrollToSelectedStation(false), 80);
   } else {
     toggleMapBtn?.classList.add("active");
@@ -177,7 +215,7 @@ function setPositionDisplayMode(mode) {
     setTimeout(() => {
       resetSimpleMapToRoute();
       renderSimpleMap();
-      triggerTrainPositionFadeIn();
+      triggerTrainPositionFadeIn(0.05);
     }, 80);
   }
 }
@@ -208,12 +246,12 @@ function setView(i){
   updateDynamicBg(currentView);
 
   if(currentView===0){
-    triggerTrainPositionFadeIn();
+    triggerTrainPositionFadeIn(0.05);
     if(positionDisplayMode==="list" && selectedStation) setTimeout(()=>scrollToSelectedStation(false),80);
     if(positionDisplayMode==="map"){
       const scroller = document.getElementById("positionScroller");
       if (scroller) scroller.scrollTo({ top: 0, behavior: "auto" });
-      setTimeout(()=>{ resetSimpleMapToRoute(); renderSimpleMap(); triggerTrainPositionFadeIn(); },80);
+      setTimeout(()=>{ resetSimpleMapToRoute(); renderSimpleMap(); triggerTrainPositionFadeIn(0.05); },80);
     }
   }
   if(currentView===1){
@@ -222,14 +260,6 @@ function setView(i){
   }
 }
 navButtons.forEach(b=>b.addEventListener("click",()=>setView(Number(b.dataset.target))));
-
-function triggerStationButtonsFadeIn() {
-  const grid = document.getElementById("stationGrid");
-  if (!grid) return;
-  grid.classList.remove("fade-in-ready");
-  void grid.offsetWidth;
-  grid.classList.add("fade-in-ready");
-}
 
 function showGate(){
   views.forEach(v=>v.classList.remove("active"));
@@ -241,11 +271,11 @@ function showGate(){
   if (bottomNav) bottomNav.hidden=true;
   if (stationFab) stationFab.hidden=true;
   updateDynamicBg("gate");
-  triggerStationButtonsFadeIn();
+  triggerStationButtonsFadeIn(0.05);
 }
 
-function stationButtonHTML(s, index=0){
-  return `<button class="station-pick-btn" data-station="${s.name}" style="--btn-index:${index}">
+function stationButtonHTML(s){
+  return `<button class="station-pick-btn" data-station="${s.name}">
     <span class="station-mark"></span><strong>${s.name}</strong>
   </button>`;
 }
@@ -254,13 +284,14 @@ function renderStationGrid(){
   if (typeof stations === "undefined") return;
   const e=document.getElementById("stationGrid");
   if (e) {
-    e.innerHTML=stations.map((s,i)=>stationButtonHTML(s,i)).join("");
+    e.classList.add("fade-in-wait");
+    e.innerHTML=stations.map(s=>stationButtonHTML(s)).join("");
     e.querySelectorAll("[data-station]").forEach(b=>b.addEventListener("click",()=>selectStation(b.dataset.station)));
   }
 
   const tt=document.getElementById("ttStationGrid");
   if (tt) {
-    tt.innerHTML=stations.map((s,i)=>stationButtonHTML(s,i)).join("");
+    tt.innerHTML=stations.map(s=>stationButtonHTML(s)).join("");
     tt.querySelectorAll("[data-station]").forEach(b=>b.addEventListener("click",()=>{
       const stationName = b.dataset.station;
       setTimetableStation(stationName);
@@ -287,7 +318,7 @@ function selectStation(name){
 
   if(gate && gate.hidden) return;
 
-  // 0.15秒だけ青色のボタンを表示してから、1.2秒かけてゆっくり切り替え
+  // 0.15秒だけ青色のボタンを表示してから切り替え
   setTimeout(()=>{
     if (bottomNav) bottomNav.hidden=false;
     if (stationFab) stationFab.hidden=false;
@@ -309,8 +340,8 @@ function selectStation(name){
       renderSimpleMap();
     }
 
-    // 列車の位置情報もふわっとフェードイン開始
-    triggerTrainPositionFadeIn();
+    // 画面が見え始める0.25秒後から駅・列車を順番にフェードイン
+    triggerTrainPositionFadeIn(0.25);
 
     gate?.classList.add("gate-leaving");
     requestAnimationFrame(()=>{
@@ -361,7 +392,7 @@ function renderDualRoute(){
     });
     const left=at.filter(t=>routeSide(t)==="up");
     const right=at.filter(t=>routeSide(t)==="down");
-    h+=`<div class="route-node ${s.name===selectedStation?"selected":""}" data-station="${s.name}" style="--node-index:${i}">
+    h+=`<div class="route-node ${s.name===selectedStation?"selected":""}" data-station="${s.name}">
       <div class="side left">${left.map(trainChip).join("")}</div>
       <button class="center-station" data-station-button="${s.name}"><i></i><strong>${s.name}</strong></button>
       <div class="side right">${right.map(trainChip).join("")}</div>
@@ -389,7 +420,6 @@ function closeSheet(){
 document.getElementById("sheetClose")?.addEventListener("click",closeSheet);
 backdrop?.addEventListener("click",closeSheet);
 
-/* 各駅の丸いアイコンを押したときの周辺情報シート（一番上に風景写真） */
 function openStationInfo(name){
   const info = stationAreaInfo[name] || {
     image: "",
@@ -548,7 +578,6 @@ function renderRouteAndMarkers(){
 
   svg.innerHTML = defs + stationSvg;
 
-  // 地図上の駅丸マーカーをクリックしたときも周辺情報を表示
   svg.querySelectorAll("[data-station-map]").forEach(g => {
     g.addEventListener("click", e => {
       e.stopPropagation();
@@ -556,12 +585,12 @@ function renderRouteAndMarkers(){
     });
   });
 
-  markers.innerHTML=loadedTrains.map((t,idx)=>{
+  markers.innerHTML=loadedTrains.map(t=>{
     const p=mapScreenPoint(t.latitude,t.longitude);
     const side=routeSide(t);
     const icon=side==="up"?"./assets/student_train.gif?v=40":"./assets/student_train.gif?v=40";
     const label=t.operationalState==="出発待ち" ? `出発待ち ${t.inferredDeparture||""}`.trim() : t.id;
-    return `<button class="simple-train-marker" data-train="${t.id}" style="left:${p.x}px;top:${p.y}px;--marker-index:${idx}">
+    return `<button class="simple-train-marker" data-train="${t.id}" style="left:${p.x}px;top:${p.y}px">
       <img src="${icon}" alt="${t.id}">
       <span>${label}</span>
     </button>`;
@@ -587,7 +616,6 @@ function setupSimpleMapInteraction(){
   let pinchStartDist = 0;
   let isPinching = false;
 
-  // 二本指（ピンチイン・ピンチアウト）ズーム処理
   map.addEventListener("touchstart", e => {
     if (e.touches.length === 2) {
       isPinching = true;
@@ -620,7 +648,6 @@ function setupSimpleMapInteraction(){
     }
   }, { passive: true });
 
-  // 1本指・マウスでのドラッグ移動処理
   map.addEventListener("pointerdown",e=>{
     if (isPinching || e.target.closest(".map-controls, button, .map-station-group")) return;
     simpleMapState.dragging=true;
@@ -773,10 +800,11 @@ function hideSplashScreen() {
   if (s) {
     s.classList.add("hide");
     document.body.classList.remove("splash-active");
-    triggerStationButtonsFadeIn();
+    // ロード画面が消え始めて画面が見えてくるタイミングから駅ボタンを順番にフェードイン
+    triggerStationButtonsFadeIn(0.3);
     setTimeout(() => s.remove(), 1250);
   } else {
-    triggerStationButtonsFadeIn();
+    triggerStationButtonsFadeIn(0.1);
   }
 }
 
