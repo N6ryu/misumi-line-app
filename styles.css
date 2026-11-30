@@ -108,6 +108,27 @@
 
 .operation-banner{display:flex;gap:11px;align-items:center;padding:12px 14px;background:rgba(255,255,255,.9);border:1px solid #cfe6d9;border-radius:16px;box-shadow:0 5px 16px rgba(37,73,55,.08);margin-bottom:12px}.operation-dot{width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(19,140,98,.12);flex:0 0 auto}.operation-banner strong{display:block;font-size:calc(18px*var(--font-scale));color:#126e4e}.operation-banner p{margin:2px 0 0;font-size:calc(10px*var(--font-scale));color:#577064}.gate-hero{padding:7px 4px}.gate-hero h2{font-size:calc(23px*var(--font-scale));margin:3px 0 6px}.gate-hero p{font-size:calc(11px*var(--font-scale));color:#516c7d;line-height:1.6;margin:0}.fixed-time-card{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:9px 0 11px;padding:11px 13px;background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);border-radius:15px;backdrop-filter:blur(8px)}.fixed-time-card span{font-size:calc(10px*var(--font-scale));font-weight:800}.fixed-time-card strong{grid-row:1/3;grid-column:2;font-size:calc(29px*var(--font-scale));color:var(--blue)}.fixed-time-card small{font-size:calc(9px*var(--font-scale));color:var(--muted)}.station-picker-card,.route-panel,.map-card,.time-ref-card{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:1px solid rgba(216,229,238,.9);border-radius:18px;box-shadow:0 6px 22px rgba(39,67,86,.08)}.station-picker-card{padding:14px}.picker-heading,.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.picker-heading h3,.section-heading h2{margin:2px 0 0}.picker-heading h3{font-size:calc(18px*var(--font-scale))}.section-heading h2{font-size:calc(19px*var(--font-scale));padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.75)}.tap-note,.sample-badge{font-size:calc(9px*var(--font-scale));font-weight:900;color:var(--blue);background:#eef7fc;padding:5px 8px;border-radius:999px}.station-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:11px}.station-pick-btn{min-height:50px;border:1px solid #d9e7f0;background:rgba(255,255,255,.82);border-radius:12px;display:flex;align-items:center;gap:9px;padding:9px 11px;text-align:left;cursor:pointer;transition:background-color 0.08s ease, color 0.08s ease}.station-pick-btn strong{font-size:calc(15px*var(--font-scale))}.station-mark{width:12px;height:12px;border:3px solid var(--blue);border-radius:50%;background:white}
 
+/* 駅選択ボタンのフェードインアニメーション */
+@keyframes stationBtnFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#stationGrid .station-pick-btn {
+  opacity: 0;
+}
+
+#stationGrid.fade-in-ready .station-pick-btn {
+  animation: stationBtnFadeIn 0.55s ease-out forwards;
+  animation-delay: calc(var(--btn-index, 0) * 0.045s);
+}
+
 /* 駅選択画面・モーダルでタップしたボタンを青色にする */
 .station-pick-btn.station-picked {
   background: var(--blue);
