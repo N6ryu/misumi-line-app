@@ -32,8 +32,8 @@ const menuSpotData = {
 /* 各駅の駅舎写真・周辺おすすめスポットデータ */
 const stationAreaInfo = {
   "三角": {
-    stationImage: "./assets/station-misumi.jpg",
-    image: "./assets/spot-misumi.jpg",
+    stationImage: "./assets/student-misumi-station.png",
+    image: "./assets/student-misumi-station.png",
     tag: "終着駅・南蛮文化風の駅舎",
     spot: "三角駅・三角西港・海のピラミッド",
     desc: "南蛮文化をイメージした重厚な木造風の駅舎が特徴の終着駅。目の前には三角港の海が広がり、天草方面への船やバスの玄関口になっています。",
