@@ -73,8 +73,8 @@ const stationAreaInfo = {
     ]
   },
   "石打ダム": {
-    stationImage: "./assets/station-ishiuchidam.jpg",
-    image: "./assets/spot-ishiuchidam.jpg",
+    stationImage: "./assets/student-load.png",
+    image: "./assets/student-load.png",
     tag: "自然とダムの秘境駅",
     spot: "石打ダム・石打ダム資料館",
     desc: "緑豊かな山あいに佇む静かな駅。春は桜、初夏は新緑やあじさいが線路沿いを彩り、四季折々の自然を楽しめます。",
