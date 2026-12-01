@@ -212,6 +212,30 @@ const stationAreaInfo = {
       }
     ]
   },
+  "富合": {
+    stationImage: "./assets/station-tomiai.jpg",
+    image: "./assets/spot-tomiai.jpg",
+    tag: "新幹線車両基地を望む緑豊かな駅",
+    spot: "雁回山公園・木原不動尊・熊本総合車両所",
+    desc: "九州新幹線の車両基地（熊本総合車両所）の近くに位置し、南側には緑豊かな雁回山（がんかいさん）を望む落ち着いた雰囲気の駅です。",
+    access: "JR鹿児島本線（熊本・三角線直通列車停車駅）",
+    spots: [
+      {
+        category: "歴史・寺院",
+        name: "木原不動尊（長寿寺）",
+        distance: "🚶 富合駅から徒歩約20分（車で約5分）",
+        image: "./assets/spot-tomiai-fudoson.jpg",
+        desc: "日本三大不動の一つに数えられる由緒ある寺院。毎年2月に行われる大祭の「荒行（火渡り・湯立て）」でも有名です。"
+      },
+      {
+        category: "自然・ハイキング",
+        name: "雁回山公園（がんかいさんこうえん）",
+        distance: "🚗 富合駅から車で約10分",
+        image: "./assets/spot-tomiai.jpg",
+        desc: "標高314mの雁回山の山麓に広がる自然公園。春は桜の名所として賑わい、展望所からは熊本平野や有明海を一望できます。"
+      }
+    ]
+  },
   "川尻": {
     stationImage: "./assets/station-kawashiri.jpg",
     image: "./assets/spot-kawashiri.jpg",
