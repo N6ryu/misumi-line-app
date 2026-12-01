@@ -215,8 +215,41 @@
 .simple-train-marker{position:absolute;transform:translate(-50%,-50%);border:1.5px solid #1479bd;background:rgba(255,255,255,.96);border-radius:999px;padding:4px 8px 4px 5px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:900;color:#17364c;box-shadow:0 4px 12px rgba(18,52,78,.22);z-index:4;white-space:nowrap;cursor:pointer}.simple-train-marker img{width:20px;height:20px;object-fit:contain}.train-dir-arrow{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font-size:11px;font-weight:900;line-height:1;color:#ffffff;flex:0 0 auto}.train-dir-arrow.up{background:#1479bd}.train-dir-arrow.down{background:#e8921c}
 
 /* 時刻表 */
-.tt-panel{background:rgba(255,255,255,.84);backdrop-filter:blur(8px);border:1px solid #dce8ef;border-radius:18px;padding:12px}.tt-station-button{width:100%;border:1px solid #cbe0ee;background:#ffffff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;cursor:pointer}.tt-station-button span{font-size:calc(11px*var(--font-scale));color:#607686;font-weight:800}.tt-station-button strong{font-size:calc(19px*var(--font-scale));color:#17364c}.tt-station-button b{font-size:calc(11px*var(--font-scale));color:var(--blue);background:var(--blue-soft);padding:5px 10px;border-radius:999px}.tt-head{display:grid;grid-template-columns:1fr 46px 1fr;text-align:center;font-size:calc(10px*var(--font-scale));color:#567082;padding-bottom:8px;border-bottom:1px solid #dce8ef}.tt-rows{display:grid}.hour-row{display:grid;grid-template-columns:1fr 46px 1fr;align-items:center;border-bottom:1px solid #e7f0f5;min-height:44px}.hour-center{text-align:center;font-weight:900;font-size:calc(15px*var(--font-scale));background:#f0f7fc;padding:8px 0;color:#17364c}.minute-side{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;align-items:center}.minute-side.up{justify-content:flex-end}.minute-side.down{justify-content:flex-start}.minute-entry{display:inline-flex;flex-direction:column;align-items:center;background:#fff;border:1px solid #d5e5f0;border-radius:8px;padding:3px 6px}.minute-entry strong{font-size:calc(13px*var(--font-scale))}.minute-entry small{font-size:8px;color:var(--blue);font-weight:800}.no-train{color:#a8bbc7;font-size:12px}.tt-source{font-size:calc(10px*var(--font-scale));color:#526c7d;margin:8px 4px}
+.tt-panel{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border:1px solid rgba(216,229,238,.9);border-radius:18px;overflow:hidden;box-shadow:0 7px 22px rgba(35,67,87,.09);}
+.tt-station-button{width:calc(100% - 20px);margin:10px 10px 8px;border:1px solid #d5e4ee;background:rgba(255,255,255,.88);border-radius:13px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:10px 12px;text-align:left;cursor:pointer;}
+.tt-station-button span{font-size:9px;color:#708695;font-weight:800}
+.tt-station-button strong{font-size:18px;color:#163b56}
+.tt-station-button b{font-size:10px;color:#1479bd}
+.tt-head{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr 64px 1fr;text-align:center;align-items:center;background:#0877bd;color:#fff;padding:0;min-height:56px;border-top:2px solid #075f98;border-bottom:2px solid #075f98;font-size:9px;}
+.tt-head>span{display:grid;place-items:center;height:100%;padding:7px 4px;font-size:10px;line-height:1.15;}
+.tt-head>span:nth-child(2){background:#075f98;font-size:20px;font-weight:900;}
+.tt-head b{font-size:10px;}
+.tt-rows{max-height:calc(100dvh - var(--head-h) - var(--nav-h) - 210px) !important;overflow-y:auto;background:rgba(255,255,255,.82);}
+.hour-row{display:grid;grid-template-columns:1fr 64px 1fr;min-height:55px;border-bottom:1px solid rgba(93,131,156,.55);}
+.hour-row:nth-child(even){background:rgba(207,249,249,.58);}
+.hour-row:nth-child(odd){background:rgba(255,255,255,.72);}
+.hour-center{display:grid;place-items:center;background:#0877bd;color:#fff;font-size:23px;font-weight:900;border-left:1px solid #075f98;border-right:1px solid #075f98;}
+.minute-side{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;padding:7px 8px;}
+.minute-side.up{justify-content:flex-end;text-align:right;}
+.minute-side.down{justify-content:flex-start;text-align:left;}
+.minute-entry{display:inline-flex;flex-direction:column;align-items:center;min-width:28px;}
+.minute-entry strong{font-size:20px;line-height:1;color:#111;font-weight:800;}
+.minute-entry small{max-width:68px;margin-top:2px;font-size:7px;line-height:1.05;color:#415766;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.minute-side.up .minute-entry small{text-align:right}
+.minute-side.down .minute-entry small{text-align:left}
+.no-train{color:#a4b3bd;font-size:14px;}
+.tt-empty{padding:20px;text-align:center;color:#6d8291}
+.tt-source{font-size:9px;line-height:1.5;color:#516b7b;background:rgba(255,255,255,.62);border-radius:999px;padding:7px 9px;margin:8px 3px;}
 
+/* timetable station modal */
+.station-modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(18,42,58,.36);opacity:0;transition:.16s;}
+.station-modal-backdrop.open{opacity:1}
+.station-modal{position:fixed;left:50%;bottom:0;z-index:61;transform:translate(-50%,102%);width:min(520px,100%);max-height:80dvh;overflow:auto;background:#f7fbfd;border-radius:22px 22px 0 0;padding:10px 12px calc(var(--nav-h) + 20px + env(safe-area-inset-bottom, 0px)) !important;transition:.18s;box-shadow:0 -10px 30px rgba(20,50,70,.18);}
+.station-modal.open{transform:translate(-50%,0)}
+.station-modal-head{display:flex;justify-content:space-between;align-items:center;padding:3px 4px 9px;}
+.station-modal-head strong{font-size:17px}
+.station-modal-head button{width:38px;height:38px;border:0;border-radius:50%;background:#e9f0f4;font-size:23px;cursor:pointer;}
+.modal-grid{margin-top:2px}
 /* 最下部スポットカード */
 .spot-card{display:flex;align-items:center;gap:11px;padding:12px 14px;background:rgba(255,255,255,.9);border:1px solid #dce8ef;border-radius:16px;box-shadow:0 4px 14px rgba(25,55,78,.08)}.spot-icon{font-size:24px}.spot-title{margin:0 0 2px;font-size:calc(14px*var(--font-scale))}.spot-desc{margin:0;font-size:calc(11px*var(--font-scale));color:#526c7d}
 
