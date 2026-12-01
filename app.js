@@ -211,6 +211,57 @@ const stationAreaInfo = {
         desc: "日本最古の上水道として知られる「轟泉水道」の源泉がある公園。豊かな湧水と緑に囲まれた憩いの場です。"
       }
     ]
+  },
+  "川尻": {
+    stationImage: "./assets/station-kawashiri.jpg",
+    image: "./assets/spot-kawashiri.jpg",
+    tag: "歴史ある城下町・工芸の街",
+    spot: "川尻の町並み・加勢川沿い",
+    desc: "江戸時代から舟運や刃物・桶などの伝統工芸で栄えた川尻地区の最寄り駅。高架駅舎から地域の街並みが見渡せます。",
+    access: "JR鹿児島本線（熊本・三角線直通列車停車駅）",
+    spots: [
+      {
+        category: "歴史・伝統文化",
+        name: "くまもと工芸会館・川尻の町並み",
+        distance: "🚶 川尻駅から徒歩約10分",
+        image: "./assets/spot-kawashiri.jpg",
+        desc: "熊本の伝統工芸品の展示や体験ができる施設や、古い蔵や和菓子店が点在する散策エリアです。"
+      }
+    ]
+  },
+  "西熊本": {
+    stationImage: "./assets/station-nishikumamoto.jpg",
+    image: "./assets/spot-nishikumamoto.jpg",
+    tag: "熊本市南部のアクセス駅",
+    spot: "イオンタウン西熊本・近隣商業エリア",
+    desc: "2016年に開業した比較的新しい高架駅。周辺には大型商業施設や住宅街が広がり、日常の買い物にも便利な駅です。",
+    access: "JR鹿児島本線（熊本駅まで1駅・約4分）",
+    spots: [
+      {
+        category: "ショッピング",
+        name: "イオンタウン西熊本",
+        distance: "🚶 西熊本駅から徒歩約5分",
+        image: "./assets/spot-nishikumamoto.jpg",
+        desc: "スーパーやドラッグストア、飲食店が集まる駅近のショッピングエリアです。"
+      }
+    ]
+  },
+  "熊本": {
+    stationImage: "./assets/station-kumamoto.jpg",
+    image: "./assets/spot-kumamoto.jpg",
+    tag: "九州新幹線・在来線のターミナル",
+    spot: "アミュプラザくまもと・熊本駅白川口",
+    desc: "三角線直通列車の始発・終着ターミナル。巨大な「武者返し」をイメージした駅舎と大型商業施設が直結しています。",
+    access: "九州新幹線・JR鹿児島本線・豊肥本線・市電乗り換え",
+    spots: [
+      {
+        category: "ショッピング・グルメ",
+        name: "アミュプラザくまもと・肥後よかモン市場",
+        distance: "🚶 熊本駅直結（徒歩約1分）",
+        image: "./assets/spot-kumamoto.jpg",
+        desc: "熊本ラーメンや馬刺しなどの郷土料理、お土産店、映画館まで揃う大型駅ビルです。"
+      }
+    ]
   }
 };
 
@@ -263,7 +314,7 @@ function triggerTrainPositionFadeIn(delayOffset = 0.25) {
     dualRoute.classList.remove("fade-in-ready");
     dualRoute.classList.add("fade-in-wait");
     nodes.forEach((node, i) => {
-      const nodeDelay = delayOffset + i * 0.06;
+      const nodeDelay = delayOffset + i * 0.055;
       node.style.animationDelay = `${nodeDelay.toFixed(3)}s`;
       node.querySelectorAll(".track-train").forEach((train, tIdx) => {
         train.style.animationDelay = `${(nodeDelay + 0.14 + tIdx * 0.05).toFixed(3)}s`;
@@ -673,6 +724,10 @@ function renderRouteAndMarkers(){
     </defs>
   `;
 
+  const routeLineSvg = (typeof routeGeometry !== "undefined" && Array.isArray(routeGeometry) && routeGeometry.length > 1)
+    ? `<polyline points="${routeGeometry.map(([lat,lng])=>{ const p=mapScreenPoint(lat,lng); return `${p.x},${p.y}`; }).join(" ")}" fill="none" stroke="url(#blueGradient)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />`
+    : "";
+
   const stationSvg=stations.map(s=>{
     const p=mapScreenPoint(s.lat,s.lng);
     const isSelected = s.name === selectedStation;
@@ -683,7 +738,7 @@ function renderRouteAndMarkers(){
     </g>`;
   }).join("");
 
-  svg.innerHTML = defs + stationSvg;
+  svg.innerHTML = defs + routeLineSvg + stationSvg;
 
   svg.querySelectorAll("[data-station-map]").forEach(g => {
     g.addEventListener("click", e => {
@@ -835,7 +890,7 @@ function renderTimetable(){
 }
 
 /* =========================================
-   駅周辺情報（タブ2）の描画・駅切り替え処理
+   駅周辺情報（タブ3）の描画・駅切り替え処理
    ========================================= */
 let areaStation = "三角";
 
@@ -908,7 +963,7 @@ function openStationModal(target = "timetable"){
   const activeName = target === "area" ? areaStation : timetableStation;
   const modalTitleEl = document.getElementById("stationModalTitle");
   if (modalTitleEl) {
-    modalTitleEl.textContent = target === "area" ? "周辺情報を見る駅を選択" : "時刻表を見る駅を選択";
+    modalTitleEl.textContent = target === "area" ? "周辺情報を見る駅を選択" : "時刻表の駅を選択";
   }
 
   const tt=document.getElementById("ttStationGrid");
