@@ -599,20 +599,40 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
 }
 
 /* =========================================
-   駅周辺情報タブ（駅舎写真＆周辺おすすめスポット）
+   駅周辺情報タブ（全駅一覧＆選択駅ハイライト）
    ========================================= */
 .area-station-selector {
   width: 100%;
-  margin: 0 0 12px;
+  margin: 0 0 14px;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  box-shadow: 0 4px 14px rgba(25, 55, 78, 0.14);
 }
 
 .station-area-detail {
   display: grid;
-  gap: 12px;
+  gap: 22px;
+}
+
+.station-area-section {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.station-area-section.selected {
+  background: rgba(234, 245, 251, 0.85);
+  border-color: var(--blue);
+  box-shadow: 0 8px 24px rgba(20, 121, 189, 0.18);
 }
 
 .station-building-card {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
   border: 1px solid #d8e5ee;
   border-radius: 18px;
@@ -651,6 +671,14 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
   padding: 14px 15px;
 }
 
+.station-building-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
 .station-building-tag {
   display: inline-block;
   background: var(--blue-soft);
@@ -659,12 +687,21 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
   font-weight: 900;
   padding: 3px 9px;
   border-radius: 999px;
-  margin-bottom: 6px;
+}
+
+.station-selected-pill {
+  display: inline-block;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: calc(10px * var(--font-scale));
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
 }
 
 .station-building-body h3 {
   margin: 2px 0 8px;
-  font-size: calc(18px * var(--font-scale));
+  font-size: calc(19px * var(--font-scale));
   color: #17364c;
 }
 
@@ -685,18 +722,18 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
 }
 
 .area-spots-heading {
-  margin: 4px 2px 0;
-  font-size: calc(15px * var(--font-scale));
+  margin: 2px 2px 0;
+  font-size: calc(14px * var(--font-scale));
   font-weight: 900;
   color: #17364c;
-  background: rgba(255, 255, 255, 0.8);
-  padding: 7px 12px;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  padding: 6px 11px;
+  border-radius: 11px;
   display: inline-block;
 }
 
 .area-spot-card {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   border: 1px solid #d8e5ee;
   border-radius: 16px;
