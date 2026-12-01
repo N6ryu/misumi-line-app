@@ -409,6 +409,7 @@ function setView(i){
   }
   if(currentView===2){
     renderStationAreaGuide();
+    setTimeout(()=>scrollToAreaStation(false),80);
   }
 }
 navButtons.forEach(b=>b.addEventListener("click",()=>setView(Number(b.dataset.target))));
@@ -447,7 +448,7 @@ function renderStationGrid(){
     tt.querySelectorAll("[data-station]").forEach(b=>b.addEventListener("click",()=>{
       const stationName = b.dataset.station;
       if (stationModalTarget === "area") {
-        setAreaStation(stationName);
+        setAreaStation(stationName, true);
       } else {
         setTimetableStation(stationName);
       }
@@ -465,7 +466,7 @@ function renderStationGrid(){
 function selectStation(name){
   selectedStation=name;
   setTimetableStation(name);
-  setAreaStation(name);
+  setAreaStation(name, false);
   renderDualRoute();
   if(positionDisplayMode==="map") renderSimpleMap();
 
@@ -613,7 +614,7 @@ function openStationInfo(name){
   document.getElementById("sheetSelectStationBtn")?.addEventListener("click", () => {
     selectedStation = name;
     setTimetableStation(name);
-    setAreaStation(name);
+    setAreaStation(name, false);
     renderDualRoute();
     if (positionDisplayMode === "map") renderSimpleMap();
     closeSheet();
@@ -621,7 +622,7 @@ function openStationInfo(name){
   });
 
   document.getElementById("sheetAreaGuideBtn")?.addEventListener("click", () => {
-    setAreaStation(name);
+    setAreaStation(name, false);
     closeSheet();
     setTimeout(() => setView(2), 180);
   });
@@ -890,71 +891,99 @@ function renderTimetable(){
 }
 
 /* =========================================
-   駅周辺情報（タブ3）の描画・駅切り替え処理
+   駅周辺情報（タブ3：全駅表示＆選択駅へ中央スクロール）
    ========================================= */
 let areaStation = "三角";
 
-function setAreaStation(name) {
+function setAreaStation(name, shouldScroll = true) {
   areaStation = name;
   const labelEl = document.getElementById("areaStationName");
   if (labelEl) labelEl.textContent = `${name}駅`;
   renderStationAreaGuide();
+  if (shouldScroll && currentView === 2) {
+    setTimeout(() => scrollToAreaStation(true), 80);
+  }
+}
+
+function scrollToAreaStation(smooth = true) {
+  const scroller = document.getElementById("areaScroller");
+  const targetSection = document.querySelector(`.station-area-section[data-area-station="${areaStation}"]`);
+  if (!scroller || !targetSection) return;
+
+  // 選択駅の駅舎カードを基準に画面のほぼ中央へスクロール
+  const focusCard = targetSection.querySelector(".station-building-card") || targetSection;
+  const sr = scroller.getBoundingClientRect();
+  const tr = focusCard.getBoundingClientRect();
+  const desired = tr.top - sr.top + scroller.scrollTop - (scroller.clientHeight * 0.45) + (tr.height / 2);
+  scroller.scrollTo({ top: Math.max(0, desired), behavior: smooth ? "smooth" : "auto" });
 }
 
 function renderStationAreaGuide() {
   const container = document.getElementById("stationAreaDetail");
   if (!container) return;
 
-  const info = stationAreaInfo[areaStation] || {
-    stationImage: "",
-    image: "",
-    tag: "JR三角線（あまくさみすみ線）",
-    spot: `${areaStation}駅`,
-    desc: `${areaStation}駅の周辺情報です。`,
-    access: "JR三角線",
-    spots: []
-  };
+  const stationList = (typeof stations !== "undefined" && Array.isArray(stations))
+    ? stations.map(s => s.name)
+    : Object.keys(stationAreaInfo);
 
-  const stationPhotoSrc = info.stationImage || info.image;
-  const stationPhotoHtml = stationPhotoSrc ? `
-    <div class="station-building-photo-wrap">
-      <img class="station-building-photo" src="${stationPhotoSrc}" alt="${areaStation}駅の駅舎写真" onerror="this.parentElement.style.display='none'">
-      <span class="station-building-photo-badge">📷 ${areaStation}駅 駅舎</span>
-    </div>
-  ` : "";
+  container.innerHTML = stationList.map(stName => {
+    const info = stationAreaInfo[stName] || {
+      stationImage: "",
+      image: "",
+      tag: "JR三角線（あまくさみすみ線）",
+      spot: `${stName}駅`,
+      desc: `${stName}駅の周辺情報です。`,
+      access: "JR三角線",
+      spots: []
+    };
 
-  const spotsHtml = (info.spots && info.spots.length)
-    ? info.spots.map(sp => `
-        <article class="area-spot-card">
-          ${sp.image ? `
-            <div class="area-spot-photo-wrap">
-              <img class="area-spot-photo" src="${sp.image}" alt="${sp.name}" onerror="this.parentElement.style.display='none'">
+    const isSelected = stName === areaStation;
+    const stationPhotoSrc = info.stationImage || info.image;
+    const stationPhotoHtml = stationPhotoSrc ? `
+      <div class="station-building-photo-wrap">
+        <img class="station-building-photo" src="${stationPhotoSrc}" alt="${stName}駅の駅舎写真" onerror="this.parentElement.style.display='none'">
+        <span class="station-building-photo-badge">📷 ${stName}駅 駅舎</span>
+      </div>
+    ` : "";
+
+    const spotsHtml = (info.spots && info.spots.length)
+      ? info.spots.map(sp => `
+          <article class="area-spot-card">
+            ${sp.image ? `
+              <div class="area-spot-photo-wrap">
+                <img class="area-spot-photo" src="${sp.image}" alt="${sp.name}" onerror="this.parentElement.style.display='none'">
+              </div>
+            ` : ""}
+            <div class="area-spot-body">
+              <span class="area-spot-category">${sp.category}</span>
+              <h4>${sp.name}</h4>
+              <p class="area-spot-distance">${sp.distance}</p>
+              <p class="area-spot-desc">${sp.desc}</p>
             </div>
-          ` : ""}
-          <div class="area-spot-body">
-            <span class="area-spot-category">${sp.category}</span>
-            <h4>${sp.name}</h4>
-            <p class="area-spot-distance">${sp.distance}</p>
-            <p class="area-spot-desc">${sp.desc}</p>
+          </article>
+        `).join("")
+      : "";
+
+    return `
+      <section class="station-area-section ${isSelected ? "selected" : ""}" data-area-station="${stName}">
+        <article class="station-building-card">
+          ${stationPhotoHtml}
+          <div class="station-building-body">
+            <div class="station-building-badges">
+              <span class="station-building-tag">${info.tag}</span>
+              ${isSelected ? '<span class="station-selected-pill">選択中の駅</span>' : ""}
+            </div>
+            <h3>${stName}駅</h3>
+            <p class="station-building-desc">${info.desc}</p>
+            <div class="station-building-meta">🚉 ${info.access}</div>
           </div>
         </article>
-      `).join("")
-    : "";
 
-  container.innerHTML = `
-    <article class="station-building-card">
-      ${stationPhotoHtml}
-      <div class="station-building-body">
-        <span class="station-building-tag">${info.tag}</span>
-        <h3>${areaStation}駅</h3>
-        <p class="station-building-desc">${info.desc}</p>
-        <div class="station-building-meta">🚉 ${info.access}</div>
-      </div>
-    </article>
-
-    ${spotsHtml ? `<h3 class="area-spots-heading">📍 ${areaStation}駅周辺のおすすめスポット</h3>` : ""}
-    ${spotsHtml}
-  `;
+        ${spotsHtml ? `<h3 class="area-spots-heading">📍 ${stName}駅周辺のおすすめスポット</h3>` : ""}
+        ${spotsHtml}
+      </section>
+    `;
+  }).join("");
 }
 
 function openStationModal(target = "timetable"){
@@ -963,7 +992,7 @@ function openStationModal(target = "timetable"){
   const activeName = target === "area" ? areaStation : timetableStation;
   const modalTitleEl = document.getElementById("stationModalTitle");
   if (modalTitleEl) {
-    modalTitleEl.textContent = target === "area" ? "周辺情報を見る駅を選択" : "時刻表の駅を選択";
+    modalTitleEl.textContent = target === "area" ? "表示したい駅へ移動" : "時刻表の駅を選択";
   }
 
   const tt=document.getElementById("ttStationGrid");
