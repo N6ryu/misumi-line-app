@@ -29,70 +29,188 @@ const menuSpotData = {
   }
 };
 
-/* 各駅の周辺情報データ */
+/* 各駅の駅舎写真・周辺おすすめスポットデータ */
 const stationAreaInfo = {
   "三角": {
+    stationImage: "./assets/station-misumi.jpg",
     image: "./assets/spot-misumi.jpg",
-    tag: "終着駅・海辺の港町",
+    tag: "終着駅・南蛮文化風の駅舎",
     spot: "三角駅・三角西港・海のピラミッド",
-    desc: "海に面した終着駅。駅前すぐの「海のピラミッド」からは天草の海が一望でき、世界文化遺産の「三角西港」へもバスや徒歩でアクセスできます。",
-    access: "駅前すぐ三角港フェリー乗り場・バス停あり"
+    desc: "南蛮文化をイメージした重厚な木造風の駅舎が特徴の終着駅。目の前には三角港の海が広がり、天草方面への船やバスの玄関口になっています。",
+    access: "駅前すぐ三角港フェリー乗り場・産交バス停あり",
+    spots: [
+      {
+        category: "駅前のランドマーク",
+        name: "海のピラミッド（三角港フェリーターミナル）",
+        distance: "🚶 三角駅から徒歩約1分",
+        image: "./assets/spot-misumi-pyramid.jpg",
+        desc: "貝殻のような螺旋スロープが特徴の展望施設。屋上からは天草五橋の1号橋（天門橋）や穏やかな三角ノ瀬戸を一望できます。"
+      },
+      {
+        category: "世界文化遺産",
+        name: "三角西港（みすみにしこう）",
+        distance: "🚌 三角駅からバスで約5分（徒歩約25分）",
+        image: "./assets/spot-misumi-westport.jpg",
+        desc: "明治時代に築かれた石積みの埠頭や水路、洋風建築が当時のまま残る世界文化遺産。カフェや資料館もあり散策に最適です。"
+      }
+    ]
   },
   "波多浦": {
+    stationImage: "./assets/station-hataura.jpg",
     image: "./assets/spot-hataura.jpg",
     tag: "海沿いの無人駅",
     spot: "波多浦海岸・三角東港エリア",
-    desc: "三角の町並みと海に近い静かな駅。駅から少し歩くと穏やかな入り江が広がり、潮風を感じながら散策できます。",
-    access: "三角港・三角市街地まで徒歩圏内"
+    desc: "三角の町並みと穏やかな入り江に近い静かな無人駅。ホームから潮風を感じられ、のんびりとしたローカル線の雰囲気が味わえます。",
+    access: "三角港・三角市街地まで徒歩圏内",
+    spots: [
+      {
+        category: "海辺の散策",
+        name: "波多浦海岸・三角東港遊歩道",
+        distance: "🚶 波多浦駅から徒歩約5分",
+        image: "./assets/spot-hataura.jpg",
+        desc: "波静かな内海に沿って歩ける散策エリア。対岸の島々や行き交う船を眺めながらゆっくり過ごせます。"
+      }
+    ]
   },
   "石打ダム": {
+    stationImage: "./assets/station-ishiuchidam.jpg",
     image: "./assets/spot-ishiuchidam.jpg",
-    tag: "自然とダムの駅",
+    tag: "自然とダムの秘境駅",
     spot: "石打ダム・石打ダム資料館",
-    desc: "緑豊かな山あいに位置する駅。春は桜、初夏は新緑やあじさいが美しく、のんびりとした風景が広がります。",
-    access: "石打ダム公園まで徒歩約15分"
+    desc: "緑豊かな山あいに佇む静かな駅。春は桜、初夏は新緑やあじさいが線路沿いを彩り、四季折々の自然を楽しめます。",
+    access: "石打ダム公園まで徒歩約15分",
+    spots: [
+      {
+        category: "自然・公園",
+        name: "石打ダム公園・石打ダム資料館",
+        distance: "🚶 石打ダム駅から徒歩約15分",
+        image: "./assets/spot-ishiuchidam.jpg",
+        desc: "ダム湖周辺に整備された自然公園。春のお花見シーズンや初夏の新緑時期には特に心地よいハイキングコースになります。"
+      }
+    ]
   },
   "赤瀬": {
+    stationImage: "./assets/station-akase.jpg",
     image: "./assets/spot-akase.jpg",
-    tag: "海と山の絶景駅",
+    tag: "海と山に挟まれた絶景駅",
     spot: "赤瀬海水浴場・御輿来海岸方面",
-    desc: "山と海に挟まれた小さな駅。すぐそばに海が迫り、天気が良い日は有明海越しに雲仙普賢岳を望めます。",
-    access: "赤瀬海岸まで徒歩すぐ"
+    desc: "急な斜面と有明海のわずかな隙間に位置する駅。ホームからすぐ近くに海が迫り、晴れた日は対岸の雲仙普賢岳を望めます。",
+    access: "赤瀬海岸まで徒歩すぐ",
+    spots: [
+      {
+        category: "海辺・ビューポイント",
+        name: "赤瀬海岸",
+        distance: "🚶 赤瀬駅から徒歩約3分",
+        image: "./assets/spot-akase.jpg",
+        desc: "有明海越しに長崎県の雲仙普賢岳を正面に望む海辺。列車を待つ間にも潮騒と絶景を楽しめます。"
+      }
+    ]
   },
   "網田": {
+    stationImage: "./assets/station-oda.jpg",
     image: "./assets/spot-oda.jpg",
     tag: "県内最古の木造駅舎",
     spot: "網田駅舎（登録有形文化財）・御輿来海岸",
-    desc: "明治32年建築の熊本県内最古の木造駅舎が残るレトロな駅。日本の渚百選「御輿来（おこしき）海岸」の干潟絶景への最寄り駅です。",
-    access: "御輿来海岸展望所まで車で約5分（徒歩約25分）"
+    desc: "明治32年（1899年）建築の熊本県内最古の木造駅舎が残るレトロな駅。国の登録有形文化財にも指定されており、休日には駅舎カフェも営業しています。",
+    access: "御輿来海岸展望所まで車で約5分（徒歩約25分）",
+    spots: [
+      {
+        category: "登録有形文化財",
+        name: "網田駅舎・網田レトロ館",
+        distance: "🚶 駅構内（改札すぐ）",
+        image: "./assets/station-oda.jpg",
+        desc: "明治時代の面影を残す木造駅舎。週末を中心に地元ボランティアによるカフェが開かれ、旅の休憩スポットとして親しまれています。"
+      },
+      {
+        category: "日本の渚百選",
+        name: "御輿来（おこしき）海岸",
+        distance: "🚶 網田駅から徒歩約25分（車で約5分）",
+        image: "./assets/spot-oda.jpg",
+        desc: "潮が引いた干潟に三日月型の美しい砂紋が現れる絶景海岸。特に干潮と夕日が重なる時間帯は全国から写真家が訪れます。"
+      }
+    ]
   },
   "肥後長浜": {
+    stationImage: "./assets/station-higonagahama.jpg",
     image: "./assets/spot-higonagahama.jpg",
-    tag: "有明海沿いの駅",
+    tag: "有明海を一望する海辺の駅",
     spot: "長浜海岸・国道57号沿線",
-    desc: "ホームから有明海を間近に望める海辺の駅。夕暮れ時には海面に沈む美しい夕日を見ることができます。",
-    access: "海沿いの散策やサイクリングの拠点"
+    desc: "ホームのすぐ目の前に有明海が広がる開放感たっぷりの駅。夕暮れ時には海面がオレンジ色に染まる美しい夕景が見られます。",
+    access: "海沿いの散策やサイクリングの拠点",
+    spots: [
+      {
+        category: "夕日スポット",
+        name: "長浜海岸（有明海沿い）",
+        distance: "🚶 肥後長浜駅から徒歩約2分",
+        image: "./assets/spot-higonagahama.jpg",
+        desc: "駅を出てすぐ目の前に広がる海辺。雲仙岳に沈む夕日を眺めながらのんびり過ごせる穴場スポットです。"
+      }
+    ]
   },
   "住吉": {
+    stationImage: "./assets/station-sumiyoshi.jpg",
     image: "./assets/spot-sumiyoshi.jpg",
     tag: "長部田海床路の最寄り駅",
     spot: "長部田海床路・住吉自然公園",
-    desc: "海の中に電柱が立ち並ぶ絶景スポット「長部田海床路（ながべたかいしょうろ）」の最寄り駅。初夏には住吉自然公園のあじさいも見頃を迎えます。",
-    access: "長部田海床路まで徒歩約15〜20分"
+    desc: "海の中に電柱が立ち並ぶ絶景スポット「長部田海床路」の最寄り駅。初夏には住吉自然公園のあじさいも楽しめます。",
+    access: "長部田海床路まで徒歩約15〜20分",
+    spots: [
+      {
+        category: "絶景スポット",
+        name: "長部田海床路（ながべたかいしょうろ）",
+        distance: "🚶 住吉駅から徒歩約15〜20分",
+        image: "./assets/spot-sumiyoshi.jpg",
+        desc: "満潮になると海の中に電柱が立ち並ぶ幻想的な風景が広がる人気スポット。干潮時には海の奥へ続く道が現れます。"
+      },
+      {
+        category: "季節の花・展望",
+        name: "住吉自然公園",
+        distance: "🚶 住吉駅から徒歩約15分",
+        image: "./assets/spot-sumiyoshi-park.jpg",
+        desc: "有明海に突き出た岬にある公園。6月頃には約2,000株のあじさいが咲き誇り、海と花のコントラストが楽しめます。"
+      }
+    ]
   },
   "緑川": {
+    stationImage: "./assets/station-midorikawa.jpg",
     image: "./assets/spot-midorikawa.jpg",
     tag: "緑川河口ののどかな駅",
     spot: "緑川河口・田園エリア",
     desc: "一級河川・緑川の近くにある落ち着いた住宅・田園エリアの駅。広々とした空と田畑の風景が続きます。",
-    access: "緑川堤防沿いの散策ルート近く"
+    access: "緑川堤防沿いの散策ルート近く",
+    spots: [
+      {
+        category: "散策・リバーサイド",
+        name: "緑川河口・堤防遊歩道",
+        distance: "🚶 緑川駅から徒歩約10分",
+        image: "./assets/spot-midorikawa.jpg",
+        desc: "ゆったり流れる緑川の堤防沿いエリア。視界が開けており、夕方の散歩やバードウォッチングにも向いています。"
+      }
+    ]
   },
   "宇土": {
+    stationImage: "./assets/station-uto.jpg",
     image: "./assets/spot-uto.jpg",
     tag: "鹿児島本線との接続駅",
     spot: "宇土シティモール・宇土市街地",
-    desc: "JR鹿児島本線と三角線が分岐する交通の要所。駅周辺には商業施設や飲食店が揃い、熊本駅方面への乗り換えもスムーズです。",
-    access: "JR鹿児島本線（熊本・八代方面）乗り換え駅"
+    desc: "JR鹿児島本線と三角線が分岐する交通の要所。橋上駅舎になっており、熊本駅・八代駅方面への乗り換えもスムーズです。",
+    access: "JR鹿児島本線（熊本・八代方面）乗り換え駅",
+    spots: [
+      {
+        category: "ショッピング・食事",
+        name: "宇土シティモール",
+        distance: "🚶 宇土駅から徒歩約12分",
+        image: "./assets/spot-uto.jpg",
+        desc: "スーパーや飲食店、専門店が揃うショッピングモール。乗り換えの合間のお買い物や食事に便利です。"
+      },
+      {
+        category: "歴史・史跡",
+        name: "轟泉自然公園・轟泉水道",
+        distance: "🚌 宇土駅からバス・車で約10分",
+        image: "./assets/spot-uto-gousen.jpg",
+        desc: "日本最古の上水道として知られる「轟泉水道」の源泉がある公園。豊かな湧水と緑に囲まれた憩いの場です。"
+      }
+    ]
   }
 };
 
@@ -238,6 +356,9 @@ function setView(i){
     if(selectedStation) setTimetableStation(selectedStation);
     renderTimetable();
   }
+  if(currentView===2){
+    renderStationAreaGuide();
+  }
 }
 navButtons.forEach(b=>b.addEventListener("click",()=>setView(Number(b.dataset.target))));
 
@@ -259,6 +380,8 @@ function stationButtonHTML(s){
   </button>`;
 }
 
+let stationModalTarget = "timetable"; // "timetable" または "area"
+
 function renderStationGrid(){
   if (typeof stations === "undefined") return;
   const e=document.getElementById("stationGrid");
@@ -272,7 +395,11 @@ function renderStationGrid(){
     tt.innerHTML=stations.map(s=>stationButtonHTML(s)).join("");
     tt.querySelectorAll("[data-station]").forEach(b=>b.addEventListener("click",()=>{
       const stationName = b.dataset.station;
-      setTimetableStation(stationName);
+      if (stationModalTarget === "area") {
+        setAreaStation(stationName);
+      } else {
+        setTimetableStation(stationName);
+      }
 
       tt.querySelectorAll(".station-picked").forEach(btn=>btn.classList.remove("station-picked"));
       b.classList.add("station-picked");
@@ -287,6 +414,7 @@ function renderStationGrid(){
 function selectStation(name){
   selectedStation=name;
   setTimetableStation(name);
+  setAreaStation(name);
   renderDualRoute();
   if(positionDisplayMode==="map") renderSimpleMap();
 
@@ -400,6 +528,7 @@ backdrop?.addEventListener("click",closeSheet);
 
 function openStationInfo(name){
   const info = stationAreaInfo[name] || {
+    stationImage: "",
     image: "",
     tag: "JR三角線（あまくさみすみ線）",
     spot: `${name}駅周辺エリア`,
@@ -407,9 +536,10 @@ function openStationInfo(name){
     access: "JR三角線"
   };
 
-  const photoHtml = info.image ? `
+  const photoSrc = info.stationImage || info.image;
+  const photoHtml = photoSrc ? `
     <div class="station-spot-photo-wrap">
-      <img class="station-spot-photo" src="${info.image}" alt="${name}駅周辺の風景" onerror="this.parentElement.style.display='none'">
+      <img class="station-spot-photo" src="${photoSrc}" alt="${name}駅の風景" onerror="this.parentElement.style.display='none'">
     </div>
   ` : "";
 
@@ -425,25 +555,24 @@ function openStationInfo(name){
     </div>
     <div class="station-action-row">
       <button class="station-action-btn primary" id="sheetSelectStationBtn">この駅を現在地に設定</button>
-      <button class="station-action-btn secondary" id="sheetTimetableStationBtn">この駅の時刻表を見る</button>
+      <button class="station-action-btn secondary" id="sheetAreaGuideBtn">駅舎・周辺スポット詳細</button>
     </div>
   `);
 
   document.getElementById("sheetSelectStationBtn")?.addEventListener("click", () => {
     selectedStation = name;
     setTimetableStation(name);
+    setAreaStation(name);
     renderDualRoute();
     if (positionDisplayMode === "map") renderSimpleMap();
     closeSheet();
     if (positionDisplayMode === "list") setTimeout(() => scrollToSelectedStation(true), 200);
   });
 
-  document.getElementById("sheetTimetableStationBtn")?.addEventListener("click", () => {
-    selectedStation = name;
-    setTimetableStation(name);
-    renderDualRoute();
+  document.getElementById("sheetAreaGuideBtn")?.addEventListener("click", () => {
+    setAreaStation(name);
     closeSheet();
-    setTimeout(() => setView(1), 180);
+    setTimeout(() => setView(2), 180);
   });
 }
 
@@ -705,12 +834,87 @@ function renderTimetable(){
   ttRowsEl.innerHTML=rows || '<div class="tt-empty">表示できる時刻がありません。</div>';
 }
 
-function openStationModal(){
+/* =========================================
+   駅周辺情報（タブ2）の描画・駅切り替え処理
+   ========================================= */
+let areaStation = "三角";
+
+function setAreaStation(name) {
+  areaStation = name;
+  const labelEl = document.getElementById("areaStationName");
+  if (labelEl) labelEl.textContent = `${name}駅`;
+  renderStationAreaGuide();
+}
+
+function renderStationAreaGuide() {
+  const container = document.getElementById("stationAreaDetail");
+  if (!container) return;
+
+  const info = stationAreaInfo[areaStation] || {
+    stationImage: "",
+    image: "",
+    tag: "JR三角線（あまくさみすみ線）",
+    spot: `${areaStation}駅`,
+    desc: `${areaStation}駅の周辺情報です。`,
+    access: "JR三角線",
+    spots: []
+  };
+
+  const stationPhotoSrc = info.stationImage || info.image;
+  const stationPhotoHtml = stationPhotoSrc ? `
+    <div class="station-building-photo-wrap">
+      <img class="station-building-photo" src="${stationPhotoSrc}" alt="${areaStation}駅の駅舎写真" onerror="this.parentElement.style.display='none'">
+      <span class="station-building-photo-badge">📷 ${areaStation}駅 駅舎</span>
+    </div>
+  ` : "";
+
+  const spotsHtml = (info.spots && info.spots.length)
+    ? info.spots.map(sp => `
+        <article class="area-spot-card">
+          ${sp.image ? `
+            <div class="area-spot-photo-wrap">
+              <img class="area-spot-photo" src="${sp.image}" alt="${sp.name}" onerror="this.parentElement.style.display='none'">
+            </div>
+          ` : ""}
+          <div class="area-spot-body">
+            <span class="area-spot-category">${sp.category}</span>
+            <h4>${sp.name}</h4>
+            <p class="area-spot-distance">${sp.distance}</p>
+            <p class="area-spot-desc">${sp.desc}</p>
+          </div>
+        </article>
+      `).join("")
+    : "";
+
+  container.innerHTML = `
+    <article class="station-building-card">
+      ${stationPhotoHtml}
+      <div class="station-building-body">
+        <span class="station-building-tag">${info.tag}</span>
+        <h3>${areaStation}駅</h3>
+        <p class="station-building-desc">${info.desc}</p>
+        <div class="station-building-meta">🚉 ${info.access}</div>
+      </div>
+    </article>
+
+    ${spotsHtml ? `<h3 class="area-spots-heading">📍 ${areaStation}駅周辺のおすすめスポット</h3>` : ""}
+    ${spotsHtml}
+  `;
+}
+
+function openStationModal(target = "timetable"){
   if (!stationModal || !stationModalBackdrop) return;
+  stationModalTarget = target;
+  const activeName = target === "area" ? areaStation : timetableStation;
+  const modalTitleEl = document.getElementById("stationModalTitle");
+  if (modalTitleEl) {
+    modalTitleEl.textContent = target === "area" ? "周辺情報を見る駅を選択" : "時刻表を見る駅を選択";
+  }
+
   const tt=document.getElementById("ttStationGrid");
   if(tt){
     tt.querySelectorAll(".station-picked").forEach(btn=>btn.classList.remove("station-picked"));
-    const currentBtn=tt.querySelector(`[data-station="${timetableStation}"]`);
+    const currentBtn=tt.querySelector(`[data-station="${activeName}"]`);
     if(currentBtn) currentBtn.classList.add("station-picked");
   }
   stationModal.hidden=false;stationModalBackdrop.hidden=false;
@@ -721,7 +925,8 @@ function closeStationModal(){
   stationModal.classList.remove("open");stationModalBackdrop.classList.remove("open");
   setTimeout(()=>{stationModal.hidden=true;stationModalBackdrop.hidden=true},160);
 }
-document.getElementById("ttStationButton")?.addEventListener("click",openStationModal);
+document.getElementById("ttStationButton")?.addEventListener("click",()=>openStationModal("timetable"));
+document.getElementById("areaStationButton")?.addEventListener("click",()=>openStationModal("area"));
 document.getElementById("stationModalClose")?.addEventListener("click",closeStationModal);
 stationModalBackdrop?.addEventListener("click",closeStationModal);
 
@@ -783,7 +988,7 @@ function hideSplashScreen() {
 }
 
 async function init(){
-  setTimeout(hideSplashScreen, 800.1);
+  setTimeout(hideSplashScreen, 800);
 
   try {
     if (typeof loadTrainData === "function") {
@@ -796,6 +1001,7 @@ async function init(){
   renderStationGrid();
   renderDualRoute();
   renderTimetable();
+  renderStationAreaGuide();
   updateMenuSpotCards();
   setupSimpleMapInteraction();
   setupContentSwipe();
