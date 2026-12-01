@@ -414,7 +414,7 @@
 
 .area-spot-desc {
   margin: 0;
-  font-size: calc(11px * var(--font-scale));
+  font-size: calc(11.000000001px * var(--font-scale));
   line-height: 1.5;
   color: #506879;
 }
