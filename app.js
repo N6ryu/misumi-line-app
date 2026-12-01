@@ -73,8 +73,8 @@ const stationAreaInfo = {
     ]
   },
   "石打ダム": {
-    stationImage: "./assets/student-load.png",
-    image: "./assets/student-load.png",
+    stationImage: "./assets/station-ishiuchidam.jpg",
+    image: "./assets/spot-ishiuchidam.jpg",
     tag: "自然とダムの秘境駅",
     spot: "石打ダム・石打ダム資料館",
     desc: "緑豊かな山あいに佇む静かな駅。春は桜、初夏は新緑やあじさいが線路沿いを彩り、四季折々の自然を楽しめます。",
@@ -776,8 +776,11 @@ function renderRouteAndMarkers(){
     const p=mapScreenPoint(t.latitude,t.longitude);
     const side=routeSide(t);
     const icon=side==="up"?"./assets/student_train.gif?v=40":"./assets/student_train.gif?v=40";
+    const arrow = side === "up" ? "↑" : "↓";
+    const dirTitle = side === "up" ? "上り（熊本方面）" : "下り（三角方面）";
     const label=t.operationalState==="出発待ち" ? `出発待ち ${t.inferredDeparture||""}`.trim() : t.id;
-    return `<button class="simple-train-marker" data-train="${t.id}" style="left:${p.x}px;top:${p.y}px">
+    return `<button class="simple-train-marker ${side}" data-train="${t.id}" title="${dirTitle}" style="left:${p.x}px;top:${p.y}px">
+      <span class="train-dir-arrow ${side}">${arrow}</span>
       <img src="${icon}" alt="${t.id}">
       <span>${label}</span>
     </button>`;
@@ -934,7 +937,6 @@ function scrollToAreaStation(smooth = true) {
   const targetSection = document.querySelector(`.station-area-section[data-area-station="${areaStation}"]`);
   if (!scroller || !targetSection) return;
 
-  // 選択駅の駅舎カードを基準に画面のほぼ中央へスクロール
   const focusCard = targetSection.querySelector(".station-building-card") || targetSection;
   const sr = scroller.getBoundingClientRect();
   const tr = focusCard.getBoundingClientRect();
