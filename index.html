@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>三角線 リアルタイムナビ</title>
-  <link rel="stylesheet" href="./styles.css?v=48">
+  <link rel="stylesheet" href="./styles.css?v=49">
 </head>
 <body class="splash-active">
   <div id="splashScreen" class="splash-screen">
@@ -151,21 +151,21 @@
         </div>
       </section>
 
-      <!-- タブ3：駅周辺情報 -->
+      <!-- タブ3：駅周辺情報（全駅一覧・選択駅へ自動中央スクロール） -->
       <section class="view" data-view="2" id="viewEvent">
-        <div class="view-scroll event-bg">
+        <div class="view-scroll event-bg" id="areaScroller">
           <div class="page-title">
             <span class="kicker">STATION &amp; AREA GUIDE</span>
             <h2>駅周辺情報</h2>
-            <p>駅舎の特徴や、各駅の周辺にあるおすすめスポットをご紹介します。</p>
+            <p>全駅の駅舎や周辺のおすすめスポットを一覧で掲載しています。</p>
           </div>
 
-          <!-- 駅切り替えボタン -->
+          <!-- 駅ジャンプボタン -->
           <button type="button" id="areaStationButton" class="tt-station-button area-station-selector">
-            <span>表示駅</span><strong id="areaStationName">三角駅</strong><b>変更⌄</b>
+            <span>選択中の駅</span><strong id="areaStationName">三角駅</strong><b>駅へ移動⌄</b>
           </button>
 
-          <!-- 駅舎写真＆周辺おすすめスポット詳細 -->
+          <!-- 全駅の駅舎写真＆周辺おすすめスポット一覧 -->
           <div id="stationAreaDetail" class="station-area-detail"></div>
 
           <!-- 透明な空白スペーサー -->
@@ -218,7 +218,7 @@
   <script>loadTrainData = async () => [];</script>
   <script src="./route-geometry.js?v=47"></script>
   <script src="./timetable-data.js?v=47"></script>
-  <script src="./app.js?v=52"></script>
+  <script src="./app.js?v=53"></script>
   <script type="module" src="./firebase-live.js?v=7"></script>
 </body>
 </html>
