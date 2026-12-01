@@ -3,240 +3,239 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <title>三角線 リアルタイムナビ</title>
-  <link rel="stylesheet" href="./styles.css?v=47">
+  <title>みすみせん どこいる？ | JR三角線（あまくさみすみ線）</title>
+  <link rel="stylesheet" href="./styles.css?v=44">
 </head>
 <body class="splash-active">
+  <!-- 最初のロード画面（0.8秒表示） -->
   <div id="splashScreen" class="splash-screen">
     <div class="splash-bg"></div>
     <div class="splash-inner">
-      <img src="./assets/student-load.png" class="splash-logo" alt="三角線 リアルタイムナビ">
-      <p class="splash-title">三角線 リアルタイムナビ</p>
-      <p class="splash-subtitle">駅を選んで、いま走っている列車を見る</p>
+      <img class="splash-logo" src="./assets/misumi-logo.png" alt="みすみせん どこいる？">
+      <p class="splash-title">みすみせん どこいる？</p>
+      <p class="splash-subtitle">JR三角線 リアルタイム運行情報</p>
     </div>
   </div>
 
   <div class="app-shell">
+    <!-- ヘッダー -->
     <header class="app-header">
       <div class="brand brand-text-logo">
-        <div>
-          <p class="eyebrow">三角線 / Prototype</p>
-          <img src="./assets/header-text-logo-v36.png" class="header-text-logo" alt="JRみすみ線 リアルタイムナビ">
-        </div>
+        <img class="header-text-logo" src="./assets/header-logo.png" alt="みすみせん どこいる？">
       </div>
-      <button class="font-btn" id="fontBtn" type="button">文字：標準</button>
+      <span class="prototype-chip">デモ版</span>
+      <button id="fontBtn" class="font-btn" type="button">文字：標準</button>
     </header>
 
-    <main class="app-main">
-      <!-- 画面固定背景 -->
-      <div class="gate-fixed-bg bg-gate" id="fixedBg"></div>
+    <!-- 背景固定レイヤー -->
+    <div id="fixedBg" class="gate-fixed-bg bg-gate"></div>
 
-      <!-- トップ：駅選択画面 -->
-      <section class="station-gate" id="stationGate">
+    <!-- メイン表示エリア -->
+    <main class="app-main">
+      <!-- 1. 駅選択画面（ゲート） -->
+      <section id="stationGate" class="station-gate">
         <div class="station-gate-scroll">
-          <section class="operation-banner">
-            <div class="operation-dot"></div>
+          <div class="operation-banner">
+            <span class="operation-dot"></span>
             <div>
-              <span class="kicker">OPERATION STATUS</span>
-              <strong id="liveStatus" role="status">列車情報：受信待ち</strong>
-              <p>列車位置情報の試験提供です。到着予測・遅れの目安は参考推定で、JR九州公式情報ではありません。</p>
+              <strong>平常運転中</strong>
+              <p>JR三角線（三角〜宇土）は現在おおむね平常どおり運転しています。</p>
             </div>
-          </section>
+          </div>
 
           <div class="gate-hero">
-            <span class="kicker">SELECT YOUR STATION</span>
-            <h2>利用する駅を選んでください</h2>
-            <p>選んだ駅を起点に、列車位置・時刻表・イベント情報を確認できます。</p>
+            <p class="eyebrow">JR MISUMI LINE</p>
+            <h2>いま、どの駅にいますか？</h2>
+            <p>最寄りの駅を選ぶと、列車の現在位置や時刻表がすぐに確認できます。</p>
           </div>
 
-          <div class="station-grid station-grid-main" id="stationGrid"></div>
+          <div class="station-picker-card">
+            <div class="picker-heading">
+              <div>
+                <p class="kicker">STATION SELECT</p>
+                <h3>駅を選んでください</h3>
+              </div>
+              <span class="tap-note">タップで開始</span>
+            </div>
+            <div id="stationGrid" class="station-grid"></div>
+          </div>
+
+          <p class="data-note">※表示される列車位置・時刻はプロトタイプ用のデータを含みます。</p>
+          <div class="transparent-box"></div>
         </div>
       </section>
 
-      <!-- タブ1：列車位置 -->
-      <section class="view" data-view="0" id="viewPosition">
-        <div class="view-scroll position-bg" id="positionScroller">
-          <section class="route-panel">
+      <!-- 2. 列車の位置画面（タブ0） -->
+      <section id="viewPosition" class="view position-bg">
+        <div id="positionScroller" class="view-scroll">
+          <div class="route-panel">
             <div class="route-sticky-head">
               <div class="section-heading">
-                <div><span class="kicker">TRAIN POSITION</span><h2>現在の列車位置</h2></div>
-                <span class="sample-badge" id="liveBadge" role="status">列車情報・未接続</span>
+                <h2>列車の現在位置</h2>
+                <span class="sample-badge">リアルタイム風表示</span>
               </div>
+              <p class="route-help">列車をタップすると停車駅・発着予定を確認できます。駅名を押すと周辺情報が見られます。</p>
 
-              <!-- 上部の表示切替スイッチ（リスト ↔ 地図） -->
+              <!-- リスト ↔ 地図 切替バー -->
               <div class="display-toggle-bar">
-                <button type="button" class="toggle-btn active" id="toggleListBtn">
-                  <span class="toggle-icon">🚃</span> 路線図リスト
+                <button id="toggleListBtn" class="toggle-btn active" type="button">
+                  <span class="toggle-icon">🚃</span>路線リスト
                 </button>
-                <button type="button" class="toggle-btn" id="toggleMapBtn">
-                  <span class="toggle-icon">⌖</span> 地図で見る
+                <button id="toggleMapBtn" class="toggle-btn" type="button">
+                  <span class="toggle-icon">🗺️</span>地図で表示
                 </button>
               </div>
 
-              <!-- リスト表示時のヘッダー -->
-              <div class="route-columns-head" id="routeColumnsHead">
-                <span>上り<br><b>熊本方面</b></span>
-                <span>駅</span>
-                <span>下り<br><b>三角方面</b></span>
+              <div id="routeColumnsHead" class="route-columns-head">
+                <span><b>上り</b>（宇土・熊本方面）</span>
+                <span>駅名</span>
+                <span><b>下り</b>（三角方面）</span>
               </div>
             </div>
 
-            <!-- リスト表示エリア -->
+            <!-- 路線リスト表示 -->
             <div id="dualRoute" class="dual-route"></div>
 
-            <!-- 地図表示エリア -->
+            <!-- 地図表示 -->
             <div id="mapContainer" class="map-container-shell" hidden>
-              <div id="simpleMap" class="simple-map" aria-label="三角線の列車位置地図">
+              <div id="simpleMap" class="simple-map">
                 <div id="mapTiles" class="map-tiles"></div>
-                <svg id="mapRouteSvg" class="map-route-svg" aria-hidden="true"></svg>
+                <svg id="mapRouteSvg" class="map-route-svg"></svg>
                 <div id="mapMarkers" class="map-markers"></div>
                 <div class="map-controls">
-                  <button type="button" id="mapZoomIn" aria-label="拡大">＋</button>
-                  <button type="button" id="mapZoomOut" aria-label="縮小">−</button>
-                  <button type="button" id="mapReset" aria-label="三角線全体を表示">全体</button>
+                  <button id="mapZoomIn" type="button">＋</button>
+                  <button id="mapZoomOut" type="button">－</button>
+                  <button id="mapReset" type="button">全体</button>
                 </div>
               </div>
-              <p class="map-note">※ 初期表示は三角駅〜熊本駅が収まる範囲です。アイコンで拡大・移動ができます。</p>
             </div>
-          </section>
+          </div>
 
-          <!-- 透明な空白スペーサー -->
-          <div class="transparent-box" aria-hidden="true"></div>
-
-          <!-- 【列車位置タブ用】説明カード -->
-          <article class="spot-card" id="spotCardPosition">
-            <span class="spot-icon" id="spotIconPosition">📍</span>
+          <!-- 最下部スポットカード -->
+          <div class="spot-card">
+            <span id="spotIconPosition" class="spot-icon">📍</span>
             <div class="spot-content">
-              <h3 class="spot-title" id="spotTitlePosition">三角駅</h3>
-              <p class="spot-desc" id="spotDescPosition">海に面した終着駅。海と一緒に電車を待てる。</p>
+              <h3 id="spotTitlePosition" class="spot-title">三角駅</h3>
+              <p id="spotDescPosition" class="spot-desc">海に面した終着駅。海と一緒に電車を待てる。</p>
             </div>
-          </article>
+          </div>
+
+          <div class="transparent-box"></div>
         </div>
       </section>
 
-      <!-- タブ2：駅別時刻表 -->
-      <section class="view" data-view="1" id="viewTimetable">
-        <div class="view-scroll timetable-bg">
-          <div class="page-title">
-            <span class="kicker">TIMETABLE</span>
-            <h2>駅別時刻表</h2>
-            <p>左：上り（熊本方面）／中央：時／右：下り（三角方面）</p>
-          </div>
-
-          <section class="tt-panel">
-            <button type="button" id="ttStationButton" class="tt-station-button">
-              <span>表示駅</span><strong id="ttStationName">三角</strong><b>変更⌄</b>
+      <!-- 3. 時刻表画面（タブ1） -->
+      <section id="viewTimetable" class="view timetable-bg">
+        <div class="view-scroll">
+          <div class="tt-panel">
+            <button id="ttStationButton" class="tt-station-button" type="button">
+              <span>表示中の駅</span>
+              <strong id="ttStationName">三角</strong>
+              <b>駅を変更 ▼</b>
             </button>
+
             <div class="tt-head">
-              <span>（上り）<br><b>熊本方面</b></span>
+              <span><b>上り</b><br>宇土・熊本方面</span>
               <span>時</span>
-              <span>（下り）<br><b>三角方面</b></span>
+              <span><b>下り</b><br>三角方面</span>
             </div>
+
             <div id="timetableRows" class="tt-rows"></div>
-          </section>
-          <p class="tt-source">JR九州「駅別時刻表」（2026年10月号掲載データ）をもとに収録しています。</p>
+          </div>
 
-          <!-- 透明な空白スペーサー -->
-          <div class="transparent-box" aria-hidden="true"></div>
+          <p class="tt-source">※時刻表は目安です。実際の運行状況は駅掲示等をご確認ください。</p>
 
-          <!-- 【時刻表タブ用】説明カード -->
-          <article class="spot-card" id="spotCardTimetable">
-            <span class="spot-icon" id="spotIconTimetable">🖼️</span>
+          <!-- 最下部スポットカード -->
+          <div class="spot-card">
+            <span id="spotIconTimetable" class="spot-icon">🖼️</span>
             <div class="spot-content">
-              <h3 class="spot-title" id="spotTitleTimetable">あじさいとA列車で行こう</h3>
-              <p class="spot-desc" id="spotDescTimetable">沿線に咲く綺麗なあじさいを見に、A列車で行こう。</p>
+              <h3 id="spotTitleTimetable" class="spot-title">あじさいとA列車で行こう</h3>
+              <p id="spotDescTimetable" class="spot-desc">沿線に咲く綺麗なあじさいを見に、A列車で行こう。</p>
             </div>
-          </article>
+          </div>
+
+          <div class="transparent-box"></div>
         </div>
       </section>
 
-      <!-- タブ3：イベント情報 -->
-      <section class="view" data-view="2" id="viewEvent">
-        <div class="view-scroll event-bg">
+      <!-- 4. 駅周辺情報画面（タブ2） -->
+      <section id="viewEvent" class="view event-bg">
+        <div class="view-scroll">
           <div class="page-title">
-            <span class="kicker">EVENTS</span>
-            <h2>沿線イベント・お知らせ</h2>
-            <p>三角線沿線の観光イベントやおでかけ情報をご紹介します。</p>
+            <p class="kicker">STATION &amp; AREA GUIDE</p>
+            <h2>駅周辺情報</h2>
+            <p>駅舎の特徴や、各駅の周辺にあるおすすめスポットを掲載しています。</p>
           </div>
 
-          <div class="event-card-list">
-            <article class="event-card">
-              <span class="event-tag">観光・マルシェ</span>
-              <h3>三角港レトロマルシェ 2026(仮)</h3>
-              <p class="event-date">📅 開催日：2026年10月24日(土)・25日(日)</p>
-              <p class="event-location">📍 場所：JR三角駅前・三角港フェリーターミナル周辺</p>
-              <p class="event-desc">地元の海の幸や人気スイーツが勢ぞろい！ジャズ演奏やワークショップも開催されます。※実際のイベントではありません</p>
-            </article>
+          <!-- 駅切り替えボタン -->
+          <button id="areaStationButton" class="tt-station-button area-station-selector" type="button">
+            <span>表示中の駅</span>
+            <strong id="areaStationName">三角駅</strong>
+            <b>駅を変更 ▼</b>
+          </button>
 
-            <article class="event-card">
-              <span class="event-tag">地域イベント</span>
-              <h3>負けんばい熊本！ 第41回宇土大太鼓フェスwith復興祈念マルシェ～地蔵まつり花火と響炎～</h3>
-              <p class="event-date">📅 開催日：令和8年11月21日（土）12時～18時（予定）</p>
-              <p class="event-location">📍 場所：コメリパワー宇土店 駐車場（宇土市善道寺町）</p>
-              <p class="event-desc">当日は、イベント終了後の19時から会場周辺で「うと地蔵まつり花火」が開催されます。</p>
-            </article>
+          <!-- 選択中の駅の駅舎・周辺おすすめスポット詳細コンテナ -->
+          <div id="stationAreaDetail" class="station-area-detail"></div>
 
-            <article class="event-card">
-              <span class="event-tag">ハイキング</span>
-              <h3>JR九州ウォーキング </h3>
-              <p class="event-date">📅 開催日：2026年11月8日(日)</p>
-              <p class="event-location">📍 スタート：網田駅（おうだえき）</p>
-              <p class="event-desc">熊本県最古の木造駅舎「網田駅」から有明海を望む絶景コースを歩くウォーキングイベント。※実際のイベントではありません</p>
-            </article>
-          </div>
-
-          <!-- 透明な空白スペーサー -->
-          <div class="transparent-box" aria-hidden="true"></div>
-
-          <!-- 【イベントタブ用】説明カード -->
-          <article class="spot-card" id="spotCardEvent">
-            <span class="spot-icon" id="spotIconEvent">📍</span>
+          <!-- 最下部スポットカード -->
+          <div class="spot-card">
+            <span id="spotIconEvent" class="spot-icon">📍</span>
             <div class="spot-content">
-              <h3 class="spot-title" id="spotTitleEvent">長部田海床路</h3>
-              <p class="spot-desc" id="spotDescEvent">潮の満ち引きで姿を変える、海へ続く道。</p>
+              <h3 id="spotTitleEvent" class="spot-title">長部田海床路</h3>
+              <p id="spotDescEvent" class="spot-desc">潮の満ち引きで姿を変える、海へ続く道。</p>
             </div>
-          </article>
+          </div>
+
+          <div class="transparent-box"></div>
         </div>
       </section>
     </main>
 
+    <!-- 右下の「駅選択」フローティングボタン -->
+    <button id="stationFab" class="station-fab" type="button" hidden>
+      <span class="fab-icon">🚉</span>
+      <span>駅選択</span>
+    </button>
+
     <!-- 下部ナビゲーションバー -->
-    <nav class="bottom-nav" id="bottomNav" hidden>
-      <button class="nav-btn active" data-target="0"><span class="nav-icon"><img src="assets/train-icon2.png" height="45" width="45"></span><span>列車位置</span></button>
-      <button class="nav-btn" data-target="1"><span class="nav-icon"><img src="assets/timetable-icon.png" height="45" width="45"></span><span>時刻表</span></button>
-      <button class="nav-btn" data-target="2"><span class="nav-icon"><img src="assets/event-icon.png" height="45" width="45"></span><span>イベント</span></button>
+    <nav id="bottomNav" class="bottom-nav" hidden>
+      <button class="nav-btn active" data-target="0" type="button">
+        <span class="nav-icon">🚃</span>
+        <span>列車位置</span>
+      </button>
+      <button class="nav-btn" data-target="1" type="button">
+        <span class="nav-icon">🕒</span>
+        <span>時刻表</span>
+      </button>
+      <button class="nav-btn" data-target="2" type="button">
+        <span class="nav-icon">📍</span>
+        <span>駅周辺</span>
+      </button>
     </nav>
   </div>
 
-  <button type="button" class="station-fab" id="stationFab" hidden>
-    <span class="fab-icon">◎</span><span>駅選択</span>
-  </button>
-
-  <div class="station-modal-backdrop" id="stationModalBackdrop" hidden></div>
-  <section class="station-modal" id="stationModal" hidden>
-    <div class="station-modal-head">
-      <strong>時刻表の駅を選択</strong>
-      <button type="button" id="stationModalClose">×</button>
-    </div>
-    <div id="ttStationGrid" class="station-grid modal-grid"></div>
-  </section>
-
-  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-  <section class="bottom-sheet" id="bottomSheet" hidden>
+  <!-- 列車・駅詳細ボトムシート -->
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+  <aside id="bottomSheet" class="bottom-sheet" hidden>
     <div class="sheet-handle"></div>
     <div class="sheet-head">
-      <div><span class="kicker">TRAIN</span><h2 id="sheetTitle">詳細</h2></div>
-      <button class="sheet-close" id="sheetClose">×</button>
+      <h2 id="sheetTitle">詳細情報</h2>
+      <button id="sheetClose" class="sheet-close" type="button" aria-label="閉じる">×</button>
     </div>
     <div id="sheetBody" class="sheet-body"></div>
-  </section>
+  </aside>
 
-  <script src="./mock-data.js?v=47"></script>
-  <script>loadTrainData = async () => [];</script>
-  <script src="./route-geometry.js?v=47"></script>
-  <script src="./timetable-data.js?v=47"></script>
-<script src="./app.js?v=51"></script>
-<script type="module" src="./firebase-live.js?v=7"></script>
+  <!-- 駅選択モーダル（時刻表・駅周辺情報共通） -->
+  <div id="stationModalBackdrop" class="station-modal-backdrop" hidden></div>
+  <div id="stationModal" class="station-modal" hidden>
+    <div class="station-modal-head">
+      <strong id="stationModalTitle">駅を選択</strong>
+      <button id="stationModalClose" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div id="ttStationGrid" class="station-grid modal-grid"></div>
+  </div>
+
+  <script src="./data.js?v=44"></script>
+  <script src="./app.js?v=44"></script>
 </body>
 </html>
