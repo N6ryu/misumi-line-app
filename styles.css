@@ -599,7 +599,7 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
 }
 
 /* =========================================
-   駅周辺情報タブ（全駅一覧＆選択駅ハイライト）
+   駅周辺情報タブ（全駅一覧＆駅ごとの薄い灰色背景）
    ========================================= */
 .area-station-selector {
   width: 100%;
@@ -610,39 +610,43 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
   box-shadow: 0 4px 14px rgba(25, 55, 78, 0.14);
 }
 
+/* 駅と駅の間はしっかり間隔をあける */
 .station-area-detail {
   display: grid;
-  gap: 22px;
+  gap: 24px;
 }
 
+/* 1駅ごとのまとまり（薄い灰色背景・同じ駅内の要素は間隔を狭く） */
 .station-area-section {
   display: grid;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.45);
-  border: 2px solid transparent;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 20px;
+  background: rgba(235, 240, 244, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(203, 214, 223, 0.9);
+  box-shadow: 0 4px 14px rgba(25, 55, 78, 0.06);
   transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* 選択中の駅 */
 .station-area-section.selected {
-  background: rgba(234, 245, 251, 0.85);
+  background: rgba(230, 240, 247, 0.94);
   border-color: var(--blue);
-  box-shadow: 0 8px 24px rgba(20, 121, 189, 0.18);
+  box-shadow: 0 8px 22px rgba(20, 121, 189, 0.18);
 }
 
 .station-building-card {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.95);
   border: 1px solid #d8e5ee;
-  border-radius: 18px;
+  border-radius: 15px;
   overflow: hidden;
-  box-shadow: 0 5px 18px rgba(25, 55, 78, 0.09);
+  box-shadow: 0 2px 8px rgba(25, 55, 78, 0.06);
 }
 
 .station-building-photo-wrap {
   width: 100%;
-  height: 195px;
+  height: 190px;
   background: #dcebf4;
   position: relative;
   overflow: hidden;
@@ -668,7 +672,7 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
 }
 
 .station-building-body {
-  padding: 14px 15px;
+  padding: 12px 13px;
 }
 
 .station-building-badges {
@@ -676,7 +680,7 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .station-building-tag {
@@ -700,22 +704,22 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
 }
 
 .station-building-body h3 {
-  margin: 2px 0 8px;
-  font-size: calc(19px * var(--font-scale));
+  margin: 2px 0 6px;
+  font-size: calc(18px * var(--font-scale));
   color: #17364c;
 }
 
 .station-building-desc {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: calc(12px * var(--font-scale));
-  line-height: 1.6;
+  line-height: 1.55;
   color: #466073;
 }
 
 .station-building-meta {
   background: #f3f8fc;
-  border-radius: 10px;
-  padding: 8px 11px;
+  border-radius: 9px;
+  padding: 7px 10px;
   font-size: calc(11px * var(--font-scale));
   font-weight: 700;
   color: #265170;
@@ -723,27 +727,26 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
 
 .area-spots-heading {
   margin: 2px 2px 0;
-  font-size: calc(14px * var(--font-scale));
+  font-size: calc(13px * var(--font-scale));
   font-weight: 900;
-  color: #17364c;
-  background: rgba(255, 255, 255, 0.86);
-  padding: 6px 11px;
-  border-radius: 11px;
+  color: #2a475c;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 5px 10px;
+  border-radius: 9px;
   display: inline-block;
 }
 
 .area-spot-card {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid #d8e5ee;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(25, 55, 78, 0.08);
+  box-shadow: 0 2px 8px rgba(25, 55, 78, 0.05);
 }
 
 .area-spot-photo-wrap {
   width: 100%;
-  height: 155px;
+  height: 150px;
   background: #e1eef6;
   overflow: hidden;
 }
@@ -756,7 +759,7 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
 }
 
 .area-spot-body {
-  padding: 13px 14px;
+  padding: 11px 13px;
 }
 
 .area-spot-category {
@@ -767,17 +770,17 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
   font-weight: 900;
   padding: 3px 8px;
   border-radius: 999px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .area-spot-body h4 {
-  margin: 2px 0 6px;
-  font-size: calc(16px * var(--font-scale));
+  margin: 2px 0 4px;
+  font-size: calc(15px * var(--font-scale));
   color: #17364c;
 }
 
 .area-spot-distance {
-  margin: 0 0 6px;
+  margin: 0 0 5px;
   font-size: calc(11px * var(--font-scale));
   font-weight: 800;
   color: #1479bd;
@@ -786,6 +789,6 @@ body:has(#stationGate:not([hidden])) .bottom-nav {
 .area-spot-desc {
   margin: 0;
   font-size: calc(11px * var(--font-scale));
-  line-height: 1.55;
+  line-height: 1.5;
   color: #506879;
 }
