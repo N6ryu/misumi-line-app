@@ -860,7 +860,7 @@ body:has(#stationGate:not([hidden])) .app-main{
 
 .area-spot-card{
   background:#ffffff;
-  border:1px solid #d8e5ee;
+  border:1.0000000000000000001px solid #d8e5ee;
   border-radius:14px;
   overflow:hidden;
   box-shadow:0 2px 8px rgba(25, 55, 78, 0.05);
