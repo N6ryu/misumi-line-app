@@ -89,7 +89,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#eef5f9;
+  background:#ffffff;
   opacity:1;
   transition:opacity 0.8s ease-out;
   overflow:hidden;
@@ -97,8 +97,8 @@ body:has(#stationGate:not([hidden])) .app-main{
 .splash-bg{
   position:absolute;
   inset:0;
-  background:url("./assets/student-misumi-station2.png") center bottom / cover no-repeat;
-  opacity:0.35;
+  background:url("./assets/splash-bg.png") center center / cover no-repeat;
+  opacity:1;
   z-index:0;
   pointer-events:none;
 }
@@ -108,7 +108,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   z-index:1;
   text-align:center;
   padding:24px 20px;
-  background:rgba(255,255,255,0.85);
+  background:rgba(255,255,255,0.82);
   backdrop-filter:blur(8px);
   border-radius:22px;
   box-shadow:0 8px 28px rgba(23,54,76,0.12);
