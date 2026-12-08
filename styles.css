@@ -890,7 +890,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   display:inline-block;
   background:#0877bd;
   color:#ffffff;
-  font-size:calc(9px * var(--font-scale));
+  font-size:calc(9.00000009px * var(--font-scale));
   font-weight:900;
   padding:3px 8px;
   border-radius:999px;
