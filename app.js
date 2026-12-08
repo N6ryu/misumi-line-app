@@ -29,7 +29,7 @@ const menuSpotData = {
   }
 };
 
-/* 各駅の駅舎写真・周辺おすすめスポットデータ */
+/* 各駅の駅舎写真・周辺おすすめスポットデータ（photos に複数枚指定可能） */
 const STATION_AREA_GUIDES = {
   "三角": {
     stationName: "三角駅",
@@ -44,14 +44,20 @@ const STATION_AREA_GUIDES = {
         name: "三角西港",
         distance: "駅からバス約7分・徒歩約25分",
         desc: "明治期の石積み埠頭や水路、洋館が当時の姿のまま残る世界文化遺産構成資産。",
-        photo: "./assets/spot-misumi-1.jpg"
+        photos: [
+          "./assets/spot-misumi-1.jpg",
+          "./assets/spot-misumi-1b.jpg"
+        ]
       },
       {
         category: "展望・ランドマーク",
         name: "海のピラミッド（三角港フェリーターミナル）",
         distance: "駅から徒歩約2分",
         desc: "巻貝のような独特な外観の展望施設。頂上からは天草の島々と三角ノ瀬戸を一望できます。",
-        photo: "./assets/train-icon2.png"
+        photos: [
+          "./assets/spot-misumi-2.jpg",
+          "./assets/train-icon2.png"
+        ]
       }
     ]
   },
@@ -68,7 +74,9 @@ const STATION_AREA_GUIDES = {
         name: "波多浦海岸",
         distance: "駅から徒歩約5分",
         desc: "波静かな内海沿いの散策路。夕暮れ時には美しい海景色が広がります。",
-        photo: "./assets/spot-hataura-1.jpg"
+        photos: [
+          "./assets/spot-hataura-1.jpg"
+        ]
       }
     ]
   },
@@ -85,7 +93,9 @@ const STATION_AREA_GUIDES = {
         name: "石打ダム・親水公園",
         distance: "駅から徒歩約10分",
         desc: "春は桜、初夏は新緑やあじさいが楽しめるダム湖周辺の自然スポット。",
-        photo: "./assets/spot-ishiuchidam-1.jpg"
+        photos: [
+          "./assets/spot-ishiuchidam-1.jpg"
+        ]
       }
     ]
   },
@@ -102,7 +112,9 @@ const STATION_AREA_GUIDES = {
         name: "赤瀬海水浴場",
         distance: "駅から徒歩約8分",
         desc: "遠浅で穏やかな海岸。夏場は家族連れの海水浴や磯遊びで賑わいます。",
-        photo: "./assets/spot-akase-1.jpg"
+        photos: [
+          "./assets/spot-akase-1.jpg"
+        ]
       }
     ]
   },
@@ -119,14 +131,19 @@ const STATION_AREA_GUIDES = {
         name: "長部田海床路（ながべたかいしょうろ）",
         distance: "駅から徒歩約20分・車約4分",
         desc: "潮の満ち引きで海の中に電柱と道が現れる、有明海を代表する人気絶景スポット。",
-        photo: "./assets/spot-oda-1.jpg"
+        photos: [
+          "./assets/spot-oda-1.jpg",
+          "./assets/spot-oda-1b.jpg"
+        ]
       },
       {
         category: "駅舎グルメ",
         name: "網田レトロ館（駅舎カフェ）",
         distance: "駅構内",
         desc: "歴史ある木造駅舎内で地元特産のネーブルオレンジを使ったスイーツや軽食が楽しめます。",
-        photo: "./assets/spot-oda-2.jpg"
+        photos: [
+          "./assets/spot-oda-2.jpg"
+        ]
       }
     ]
   },
@@ -143,7 +160,9 @@ const STATION_AREA_GUIDES = {
         name: "長浜海岸（国道57号沿い）",
         distance: "駅から徒歩約3分",
         desc: "晴れた日には海越しに長崎県の雲仙岳がくっきりと見えるビューポイント。",
-        photo: "./assets/spot-higonagahama-1.jpg"
+        photos: [
+          "./assets/spot-higonagahama-1.jpg"
+        ]
       }
     ]
   },
@@ -160,7 +179,9 @@ const STATION_AREA_GUIDES = {
         name: "住吉自然公園（住吉神社）",
         distance: "駅から徒歩約15分",
         desc: "有明海に突き出た岬にある公園。6月には約2,000株のあじさいが咲き誇ります。",
-        photo: "./assets/spot-sumiyoshi-1.jpg"
+        photos: [
+          "./assets/spot-sumiyoshi-1.jpg"
+        ]
       }
     ]
   },
@@ -177,7 +198,9 @@ const STATION_AREA_GUIDES = {
         name: "緑川河川敷",
         distance: "駅から徒歩約8分",
         desc: "広々とした河川敷でウォーキングやバードウォッチングが楽しめます。",
-        photo: "./assets/spot-midorikawa-1.jpg"
+        photos: [
+          "./assets/spot-midorikawa-1.jpg"
+        ]
       }
     ]
   },
@@ -194,7 +217,9 @@ const STATION_AREA_GUIDES = {
         name: "宇土城跡（西岡台）",
         distance: "駅から徒歩約25分・車約6分",
         desc: "小西行長が築いた城跡。高台から宇土市街や有明海方面を見渡せます。",
-        photo: "./assets/spot-uto-1.jpg"
+        photos: [
+          "./assets/spot-uto-1.jpg"
+        ]
       }
     ]
   }
@@ -829,7 +854,7 @@ function renderTimetable(){
 }
 
 /* =========================================
-   駅周辺情報（タブ3：全駅表示＆選択駅へ中央スクロール）
+   駅周辺情報（タブ3：全駅表示＆選択駅へ中央スクロール＆複数写真スライダー）
    ========================================= */
 let areaStation = "三角";
 
@@ -887,21 +912,50 @@ function renderStationAreaGuide() {
       </div>
     ` : "";
 
-    const spotsHtml = spotsList.map(spot => `
-      <article class="area-spot-card">
-        ${spot.photo ? `
+    const spotsHtml = spotsList.map(spot => {
+      const photoArray = Array.isArray(spot.photos)
+        ? spot.photos
+        : (spot.photo ? [spot.photo] : []);
+
+      let photosHtml = "";
+      if (photoArray.length === 1) {
+        photosHtml = `
           <div class="area-spot-photo-wrap">
-            <img class="area-spot-photo" src="${spot.photo}" alt="${spot.name}" loading="lazy" onerror="this.parentElement.style.display='none'">
+            <img class="area-spot-photo" src="${photoArray[0]}" alt="${spot.name}" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
-        ` : ""}
-        <div class="area-spot-body">
-          <span class="area-spot-category">${spot.category || "おすすめスポット"}</span>
-          <h4>${spot.name}</h4>
-          ${spot.distance ? `<p class="area-spot-distance">📍 ${spot.distance}</p>` : ""}
-          <p class="area-spot-desc">${spot.desc || ""}</p>
-        </div>
-      </article>
-    `).join("");
+        `;
+      } else if (photoArray.length > 1) {
+        photosHtml = `
+          <div class="area-spot-slider-wrap" data-spot-slider>
+            <div class="area-spot-slider-track">
+              ${photoArray.map((src, idx) => `
+                <div class="area-spot-slide">
+                  <img class="area-spot-photo" src="${src}" alt="${spot.name} 写真${idx + 1}" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+              `).join("")}
+            </div>
+            <button type="button" class="slider-arrow prev" aria-label="前の写真">‹</button>
+            <button type="button" class="slider-arrow next" aria-label="次の写真">›</button>
+            <span class="area-spot-photo-badge" data-slider-counter>1 / ${photoArray.length}</span>
+            <div class="slider-dots">
+              ${photoArray.map((_, idx) => `<span class="slider-dot ${idx === 0 ? "active" : ""}"></span>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="area-spot-card">
+          ${photosHtml}
+          <div class="area-spot-body">
+            <span class="area-spot-category">${spot.category || "おすすめスポット"}</span>
+            <h4>${spot.name}</h4>
+            ${spot.distance ? `<p class="area-spot-distance">📍 ${spot.distance}</p>` : ""}
+            <p class="area-spot-desc">${spot.desc || ""}</p>
+          </div>
+        </article>
+      `;
+    }).join("");
 
     return `
       <section class="station-area-section ${isSelected ? "selected" : ""}" data-area-station="${stName}" id="area-sec-${stName}">
@@ -921,6 +975,46 @@ function renderStationAreaGuide() {
       </section>
     `;
   }).join("");
+
+  setupSpotSliders();
+}
+
+/* スポット写真スライダーのページ送り＆ドット連動 */
+function setupSpotSliders() {
+  document.querySelectorAll("[data-spot-slider]").forEach(wrap => {
+    const track = wrap.querySelector(".area-spot-slider-track");
+    const dots = [...wrap.querySelectorAll(".slider-dot")];
+    const counter = wrap.querySelector("[data-slider-counter]");
+    const prevBtn = wrap.querySelector(".slider-arrow.prev");
+    const nextBtn = wrap.querySelector(".slider-arrow.next");
+    const total = dots.length;
+    if (!track || total <= 1) return;
+
+    const updateIndicator = () => {
+      const width = track.clientWidth || 1;
+      const idx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / width)));
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      if (counter) counter.textContent = `${idx + 1} / ${total}`;
+    };
+
+    track.addEventListener("scroll", updateIndicator, { passive: true });
+
+    prevBtn?.addEventListener("click", e => {
+      e.stopPropagation();
+      const width = track.clientWidth;
+      const idx = Math.round(track.scrollLeft / width);
+      const nextIdx = (idx - 1 + total) % total;
+      track.scrollTo({ left: nextIdx * width, behavior: "smooth" });
+    });
+
+    nextBtn?.addEventListener("click", e => {
+      e.stopPropagation();
+      const width = track.clientWidth;
+      const idx = Math.round(track.scrollLeft / width);
+      const nextIdx = (idx + 1) % total;
+      track.scrollTo({ left: nextIdx * width, behavior: "smooth" });
+    });
+  });
 }
 
 /* =========================================
@@ -972,7 +1066,7 @@ document.getElementById("fontBtn")?.addEventListener("click", () => {
   if (btn) btn.textContent = current.label;
 });
 
-/* 横スワイプでタブ切替 */
+/* 横スワイプでタブ切替（地図＆写真スライダー操作中は除外） */
 function setupContentSwipe() {
   const mainEl = document.querySelector(".app-main");
   if (!mainEl) return;
@@ -980,7 +1074,7 @@ function setupContentSwipe() {
 
   mainEl.addEventListener("touchstart", e => {
     if (gate && !gate.hidden) return;
-    if (e.target.closest("#simpleMap")) return;
+    if (e.target.closest("#simpleMap, [data-spot-slider]")) return;
     if (e.touches.length !== 1) return;
     startX = e.touches[0].clientX;
     startY = e.touches[0].clientY;
