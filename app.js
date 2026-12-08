@@ -30,260 +30,171 @@ const menuSpotData = {
 };
 
 /* 各駅の駅舎写真・周辺おすすめスポットデータ */
-const stationAreaInfo = {
+const STATION_AREA_GUIDES = {
   "三角": {
-    stationImage: "./assets/student-misumi-station.png",
-    image: "./assets/student-misumi-station.png",
-    tag: "終着駅・南蛮文化風の駅舎",
-    spot: "三角駅・三角西港・海のピラミッド",
-    desc: "南蛮文化をイメージした重厚な木造風の駅舎が特徴の終着駅。目の前には三角港の海が広がり、天草方面への船やバスの玄関口になっています。",
-    access: "駅前すぐ三角港フェリー乗り場・産交バス停あり",
+    stationName: "三角駅",
+    stationPhoto: "./assets/station-misumi.jpg",
+    stationPhotoCaption: "三角駅 駅舎",
+    stationTag: "終着駅・海辺の駅",
+    stationDesc: "海に面した三角線の終着駅。南蛮風の駅舎や「海のピラミッド」が目の前に広がります。",
+    stationMeta: "トイレ：あり / 観光案内所：駅隣接 / バス・フェリー連絡",
     spots: [
       {
-        category: "駅前のランドマーク",
-        name: "海のピラミッド（三角港フェリーターミナル）",
-        distance: "🚶 三角駅から徒歩約1分",
-        image: "./assets/spot-misumi-pyramid.jpg",
-        desc: "貝殻のような螺旋スロープが特徴の展望施設。屋上からは天草五橋の1号橋（天門橋）や穏やかな三角ノ瀬戸を一望できます。"
+        category: "世界遺産・歴史",
+        name: "三角西港",
+        distance: "駅からバス約7分・徒歩約25分",
+        desc: "明治期の石積み埠頭や水路、洋館が当時の姿のまま残る世界文化遺産構成資産。",
+        photo: "./assets/spot-misumi-1.jpg"
       },
       {
-        category: "世界文化遺産",
-        name: "三角西港（みすみにしこう）",
-        distance: "🚌 三角駅からバスで約5分（徒歩約25分）",
-        image: "./assets/spot-misumi-westport.jpg",
-        desc: "明治時代に築かれた石積みの埠頭や水路、洋風建築が当時のまま残る世界文化遺産。カフェや資料館もあり散策に最適です。"
+        category: "展望・ランドマーク",
+        name: "海のピラミッド（三角港フェリーターミナル）",
+        distance: "駅から徒歩約2分",
+        desc: "巻貝のような独特な外観の展望施設。頂上からは天草の島々と三角ノ瀬戸を一望できます。",
+        photo: "./assets/spot-misumi-2.jpg"
       }
     ]
   },
   "波多浦": {
-    stationImage: "./assets/station-hataura.jpg",
-    image: "./assets/spot-hataura.jpg",
-    tag: "海沿いの無人駅",
-    spot: "波多浦海岸・三角東港エリア",
-    desc: "三角の町並みと穏やかな入り江に近い静かな無人駅。ホームから潮風を感じられ、のんびりとしたローカル線の雰囲気が味わえます。",
-    access: "三角港・三角市街地まで徒歩圏内",
+    stationName: "波多浦駅",
+    stationPhoto: "./assets/station-hataura.jpg",
+    stationPhotoCaption: "波多浦駅 駅舎",
+    stationTag: "海辺の無人駅",
+    stationDesc: "穏やかな内海とみかん畑に囲まれた静かな無人駅です。",
+    stationMeta: "無人駅 / 駐輪場あり",
     spots: [
       {
-        category: "海辺の散策",
-        name: "波多浦海岸・三角東港遊歩道",
-        distance: "🚶 波多浦駅から徒歩約5分",
-        image: "./assets/spot-hataura.jpg",
-        desc: "波静かな内海に沿って歩ける散策エリア。対岸の島々や行き交う船を眺めながらゆっくり過ごせます。"
+        category: "散策・風景",
+        name: "波多浦海岸",
+        distance: "駅から徒歩約5分",
+        desc: "波静かな内海沿いの散策路。夕暮れ時には美しい海景色が広がります。",
+        photo: "./assets/spot-hataura-1.jpg"
       }
     ]
   },
   "石打ダム": {
-    stationImage: "./assets/station-ishiuchidam.jpg",
-    image: "./assets/spot-ishiuchidam.jpg",
-    tag: "自然とダムの秘境駅",
-    spot: "石打ダム・石打ダム資料館",
-    desc: "緑豊かな山あいに佇む静かな駅。春は桜、初夏は新緑やあじさいが線路沿いを彩り、四季折々の自然を楽しめます。",
-    access: "石打ダム公園まで徒歩約15分",
+    stationName: "石打ダム駅",
+    stationPhoto: "./assets/station-ishiuchidam.jpg",
+    stationPhotoCaption: "石打ダム駅 駅舎",
+    stationTag: "山あいの駅",
+    stationDesc: "緑豊かな山間に位置し、石打ダム資料館や自然公園への最寄り駅です。",
+    stationMeta: "無人駅 / 自然散策拠点",
     spots: [
       {
-        category: "自然・公園",
-        name: "石打ダム公園・石打ダム資料館",
-        distance: "🚶 石打ダム駅から徒歩約15分",
-        image: "./assets/spot-ishiuchidam.jpg",
-        desc: "ダム湖周辺に整備された自然公園。春のお花見シーズンや初夏の新緑時期には特に心地よいハイキングコースになります。"
+        category: "公園・自然",
+        name: "石打ダム・親水公園",
+        distance: "駅から徒歩約10分",
+        desc: "春は桜、初夏は新緑やあじさいが楽しめるダム湖周辺の自然スポット。",
+        photo: "./assets/spot-ishiuchidam-1.jpg"
       }
     ]
   },
   "赤瀬": {
-    stationImage: "./assets/station-akase.jpg",
-    image: "./assets/spot-akase.jpg",
-    tag: "海と山に挟まれた絶景駅",
-    spot: "赤瀬海水浴場・御輿来海岸方面",
-    desc: "急な斜面と有明海のわずかな隙間に位置する駅。ホームからすぐ近くに海が迫り、晴れた日は対岸の雲仙普賢岳を望めます。",
-    access: "赤瀬海岸まで徒歩すぐ",
+    stationName: "赤瀬駅",
+    stationPhoto: "./assets/station-akase.jpg",
+    stationPhotoCaption: "赤瀬駅 駅舎",
+    stationTag: "海岸沿いの秘境駅風",
+    stationDesc: "トンネルと海の間にある小さな駅。ホームから海を間近に望めます。",
+    stationMeta: "無人駅",
     spots: [
       {
-        category: "海辺・ビューポイント",
-        name: "赤瀬海岸",
-        distance: "🚶 赤瀬駅から徒歩約3分",
-        image: "./assets/spot-akase.jpg",
-        desc: "有明海越しに長崎県の雲仙普賢岳を正面に望む海辺。列車を待つ間にも潮騒と絶景を楽しめます。"
+        category: "海・海水浴",
+        name: "赤瀬海水浴場",
+        distance: "駅から徒歩約8分",
+        desc: "遠浅で穏やかな海岸。夏場は家族連れの海水浴や磯遊びで賑わいます。",
+        photo: "./assets/spot-akase-1.jpg"
       }
     ]
   },
   "網田": {
-    stationImage: "./assets/station-oda.jpg",
-    image: "./assets/spot-oda.jpg",
-    tag: "県内最古の木造駅舎",
-    spot: "網田駅舎（登録有形文化財）・御輿来海岸",
-    desc: "明治32年（1899年）建築の熊本県内最古の木造駅舎が残るレトロな駅。国の登録有形文化財にも指定されており、休日には駅舎カフェも営業しています。",
-    access: "御輿来海岸展望所まで車で約5分（徒歩約25分）",
+    stationName: "網田駅",
+    stationPhoto: "./assets/station-oda.jpg",
+    stationPhotoCaption: "網田駅 駅舎",
+    stationTag: "熊本県最古の木造駅舎",
+    stationDesc: "明治32年（1899年）開業当時の姿を残すレトロな木造駅舎。週末は駅カフェも営業します。",
+    stationMeta: "登録有形文化財 / 土日祝カフェ営業",
     spots: [
       {
-        category: "登録有形文化財",
-        name: "網田駅舎・網田レトロ館",
-        distance: "🚶 駅構内（改札すぐ）",
-        image: "./assets/station-oda.jpg",
-        desc: "明治時代の面影を残す木造駅舎。週末を中心に地元ボランティアによるカフェが開かれ、旅の休憩スポットとして親しまれています。"
+        category: "絶景・海床路",
+        name: "長部田海床路（ながべたかいしょうろ）",
+        distance: "駅から徒歩約20分・車約4分",
+        desc: "潮の満ち引きで海の中に電柱と道が現れる、有明海を代表する人気絶景スポット。",
+        photo: "./assets/spot-oda-1.jpg"
       },
       {
-        category: "日本の渚百選",
-        name: "御輿来（おこしき）海岸",
-        distance: "🚶 網田駅から徒歩約25分（車で約5分）",
-        image: "./assets/spot-oda.jpg",
-        desc: "潮が引いた干潟に三日月型の美しい砂紋が現れる絶景海岸。特に干潮と夕日が重なる時間帯は全国から写真家が訪れます。"
+        category: "駅舎グルメ",
+        name: "網田レトロ館（駅舎カフェ）",
+        distance: "駅構内",
+        desc: "歴史ある木造駅舎内で地元特産のネーブルオレンジを使ったスイーツや軽食が楽しめます。",
+        photo: "./assets/spot-oda-2.jpg"
       }
     ]
   },
   "肥後長浜": {
-    stationImage: "./assets/station-higonagahama.jpg",
-    image: "./assets/spot-higonagahama.jpg",
-    tag: "有明海を一望する海辺の駅",
-    spot: "長浜海岸・国道57号沿線",
-    desc: "ホームのすぐ目の前に有明海が広がる開放感たっぷりの駅。夕暮れ時には海面がオレンジ色に染まる美しい夕景が見られます。",
-    access: "海沿いの散策やサイクリングの拠点",
+    stationName: "肥後長浜駅",
+    stationPhoto: "./assets/station-higonagahama.jpg",
+    stationPhotoCaption: "肥後長浜駅 駅舎",
+    stationTag: "有明海を望む駅",
+    stationDesc: "有明海と雲仙普賢岳を対岸に望む海沿いの駅です。",
+    stationMeta: "無人駅",
     spots: [
       {
-        category: "夕日スポット",
-        name: "長浜海岸（有明海沿い）",
-        distance: "🚶 肥後長浜駅から徒歩約2分",
-        image: "./assets/spot-higonagahama.jpg",
-        desc: "駅を出てすぐ目の前に広がる海辺。雲仙岳に沈む夕日を眺めながらのんびり過ごせる穴場スポットです。"
+        category: "海景色・夕日",
+        name: "長浜海岸（国道57号沿い）",
+        distance: "駅から徒歩約3分",
+        desc: "晴れた日には海越しに長崎県の雲仙岳がくっきりと見えるビューポイント。",
+        photo: "./assets/spot-higonagahama-1.jpg"
       }
     ]
   },
   "住吉": {
-    stationImage: "./assets/station-sumiyoshi.jpg",
-    image: "./assets/spot-sumiyoshi.jpg",
-    tag: "長部田海床路の最寄り駅",
-    spot: "長部田海床路・住吉自然公園",
-    desc: "海の中に電柱が立ち並ぶ絶景スポット「長部田海床路」の最寄り駅。初夏には住吉自然公園のあじさいも楽しめます。",
-    access: "長部田海床路まで徒歩約15〜20分",
+    stationName: "住吉駅",
+    stationPhoto: "./assets/station-sumiyoshi.jpg",
+    stationPhotoCaption: "住吉駅 駅舎",
+    stationTag: "あじさいと海の駅",
+    stationDesc: "初夏には沿線にあじさいが咲き、観光列車「A列車で行こう」も通過する海辺の駅。",
+    stationMeta: "無人駅 / 駐輪場あり",
     spots: [
       {
-        category: "絶景スポット",
-        name: "長部田海床路（ながべたかいしょうろ）",
-        distance: "🚶 住吉駅から徒歩約15〜20分",
-        image: "./assets/spot-sumiyoshi.jpg",
-        desc: "満潮になると海の中に電柱が立ち並ぶ幻想的な風景が広がる人気スポット。干潮時には海の奥へ続く道が現れます。"
-      },
-      {
-        category: "季節の花・展望",
-        name: "住吉自然公園",
-        distance: "🚶 住吉駅から徒歩約15分",
-        image: "./assets/spot-sumiyoshi-park.jpg",
-        desc: "有明海に突き出た岬にある公園。6月頃には約2,000株のあじさいが咲き誇り、海と花のコントラストが楽しめます。"
+        category: "神社・絶景",
+        name: "住吉自然公園（住吉神社）",
+        distance: "駅から徒歩約15分",
+        desc: "有明海に突き出た岬にある公園。6月には約2,000株のあじさいが咲き誇ります。",
+        photo: "./assets/spot-sumiyoshi-1.jpg"
       }
     ]
   },
   "緑川": {
-    stationImage: "./assets/station-midorikawa.jpg",
-    image: "./assets/spot-midorikawa.jpg",
-    tag: "緑川河口ののどかな駅",
-    spot: "緑川河口・田園エリア",
-    desc: "一級河川・緑川の近くにある落ち着いた住宅・田園エリアの駅。広々とした空と田畑の風景が続きます。",
-    access: "緑川堤防沿いの散策ルート近く",
+    stationName: "緑川駅",
+    stationPhoto: "./assets/station-midorikawa.jpg",
+    stationPhotoCaption: "緑川駅 駅舎",
+    stationTag: "田園と川の駅",
+    stationDesc: "一級河川・緑川の南側に位置する、のどかな田園風景の中の駅です。",
+    stationMeta: "無人駅 / 駐輪場あり",
     spots: [
       {
-        category: "散策・リバーサイド",
-        name: "緑川河口・堤防遊歩道",
-        distance: "🚶 緑川駅から徒歩約10分",
-        image: "./assets/spot-midorikawa.jpg",
-        desc: "ゆったり流れる緑川の堤防沿いエリア。視界が開けており、夕方の散歩やバードウォッチングにも向いています。"
+        category: "河川・散策",
+        name: "緑川河川敷",
+        distance: "駅から徒歩約8分",
+        desc: "広々とした河川敷でウォーキングやバードウォッチングが楽しめます。",
+        photo: "./assets/spot-midorikawa-1.jpg"
       }
     ]
   },
   "宇土": {
-    stationImage: "./assets/station-uto.jpg",
-    image: "./assets/spot-uto.jpg",
-    tag: "鹿児島本線との接続駅",
-    spot: "宇土シティモール・宇土市街地",
-    desc: "JR鹿児島本線と三角線が分岐する交通の要所。橋上駅舎になっており、熊本駅・八代駅方面への乗り換えもスムーズです。",
-    access: "JR鹿児島本線（熊本・八代方面）乗り換え駅",
+    stationName: "宇土駅",
+    stationPhoto: "./assets/station-uto.jpg",
+    stationPhotoCaption: "宇土駅 駅舎",
+    stationTag: "鹿児島本線との分岐駅",
+    stationDesc: "JR鹿児島本線と三角線が分岐する乗換駅。駅周辺には商業施設も充実しています。",
+    stationMeta: "有人駅 / みどりの窓口・自動改札・コンビニあり",
     spots: [
-      {
-        category: "ショッピング・食事",
-        name: "宇土シティモール",
-        distance: "🚶 宇土駅から徒歩約12分",
-        image: "./assets/spot-uto.jpg",
-        desc: "スーパーや飲食店、専門店が揃うショッピングモール。乗り換えの合間のお買い物や食事に便利です。"
-      },
       {
         category: "歴史・史跡",
-        name: "轟泉自然公園・轟泉水道",
-        distance: "🚌 宇土駅からバス・車で約10分",
-        image: "./assets/spot-uto-gousen.jpg",
-        desc: "日本最古の上水道として知られる「轟泉水道」の源泉がある公園。豊かな湧水と緑に囲まれた憩いの場です。"
-      }
-    ]
-  },
-  "富合": {
-    stationImage: "./assets/station-tomiai.jpg",
-    image: "./assets/spot-tomiai.jpg",
-    tag: "新幹線車両基地を望む緑豊かな駅",
-    spot: "雁回山公園・木原不動尊・熊本総合車両所",
-    desc: "九州新幹線の車両基地（熊本総合車両所）の近くに位置し、南側には緑豊かな雁回山（がんかいさん）を望む落ち着いた雰囲気の駅です。",
-    access: "JR鹿児島本線（熊本・三角線直通列車停車駅）",
-    spots: [
-      {
-        category: "歴史・寺院",
-        name: "木原不動尊（長寿寺）",
-        distance: "🚶 富合駅から徒歩約20分（車で約5分）",
-        image: "./assets/spot-tomiai-fudoson.jpg",
-        desc: "日本三大不動の一つに数えられる由緒ある寺院。毎年2月に行われる大祭の「荒行（火渡り・湯立て）」でも有名です。"
-      },
-      {
-        category: "自然・ハイキング",
-        name: "雁回山公園（がんかいさんこうえん）",
-        distance: "🚗 富合駅から車で約10分",
-        image: "./assets/spot-tomiai.jpg",
-        desc: "標高314mの雁回山の山麓に広がる自然公園。春は桜の名所として賑わい、展望所からは熊本平野や有明海を一望できます。"
-      }
-    ]
-  },
-  "川尻": {
-    stationImage: "./assets/station-kawashiri.jpg",
-    image: "./assets/spot-kawashiri.jpg",
-    tag: "歴史ある城下町・工芸の街",
-    spot: "川尻の町並み・加勢川沿い",
-    desc: "江戸時代から舟運や刃物・桶などの伝統工芸で栄えた川尻地区の最寄り駅。高架駅舎から地域の街並みが見渡せます。",
-    access: "JR鹿児島本線（熊本・三角線直通列車停車駅）",
-    spots: [
-      {
-        category: "歴史・伝統文化",
-        name: "くまもと工芸会館・川尻の町並み",
-        distance: "🚶 川尻駅から徒歩約10分",
-        image: "./assets/spot-kawashiri.jpg",
-        desc: "熊本の伝統工芸品の展示や体験ができる施設や、古い蔵や和菓子店が点在する散策エリアです。"
-      }
-    ]
-  },
-  "西熊本": {
-    stationImage: "./assets/station-nishikumamoto.jpg",
-    image: "./assets/spot-nishikumamoto.jpg",
-    tag: "熊本市南部のアクセス駅",
-    spot: "イオンタウン西熊本・近隣商業エリア",
-    desc: "2016年に開業した比較的新しい高架駅。周辺には大型商業施設や住宅街が広がり、日常の買い物にも便利な駅です。",
-    access: "JR鹿児島本線（熊本駅まで1駅・約4分）",
-    spots: [
-      {
-        category: "ショッピング",
-        name: "イオンタウン西熊本",
-        distance: "🚶 西熊本駅から徒歩約5分",
-        image: "./assets/spot-nishikumamoto.jpg",
-        desc: "スーパーやドラッグストア、飲食店が集まる駅近のショッピングエリアです。"
-      }
-    ]
-  },
-  "熊本": {
-    stationImage: "./assets/station-kumamoto.jpg",
-    image: "./assets/spot-kumamoto.jpg",
-    tag: "九州新幹線・在来線のターミナル",
-    spot: "アミュプラザくまもと・熊本駅白川口",
-    desc: "三角線直通列車の始発・終着ターミナル。巨大な「武者返し」をイメージした駅舎と大型商業施設が直結しています。",
-    access: "九州新幹線・JR鹿児島本線・豊肥本線・市電乗り換え",
-    spots: [
-      {
-        category: "ショッピング・グルメ",
-        name: "アミュプラザくまもと・肥後よかモン市場",
-        distance: "🚶 熊本駅直結（徒歩約1分）",
-        image: "./assets/spot-kumamoto.jpg",
-        desc: "熊本ラーメンや馬刺しなどの郷土料理、お土産店、映画館まで揃う大型駅ビルです。"
+        name: "宇土城跡（西岡台）",
+        distance: "駅から徒歩約25分・車約6分",
+        desc: "小西行長が築いた城跡。高台から宇土市街や有明海方面を見渡せます。",
+        photo: "./assets/spot-uto-1.jpg"
       }
     ]
   }
