@@ -78,7 +78,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   box-sizing:border-box;
 }
 
-/* スプラッシュ（ロード）画面（背景画像の底辺を画面下端に合わせる） */
+/* スプラッシュ（ロード）画面（背景画像の底辺を画面下端に合わせる・ロゴ周り透明・下文字なし） */
 .splash-screen{
   position:fixed;
   inset:0;
@@ -107,16 +107,11 @@ body:has(#stationGate:not([hidden])) .app-main{
   position:relative;
   z-index:1;
   text-align:center;
-  padding:24px 20px;
-  background:rgba(255,255,255,0.82);
-  backdrop-filter:blur(8px);
-  border-radius:22px;
-  box-shadow:0 8px 28px rgba(23,54,76,0.12);
-  margin:0 16px;
+  padding:20px;
+  background:transparent;
 }
-.splash-logo{width:240px;max-width:72vw;height:auto;display:block;margin:0 auto 12px}
-.splash-title{margin:0;font-size:20px;font-weight:900;color:#17364c}
-.splash-subtitle{margin:6px 0 0;font-size:12px;color:#607686}
+.splash-logo{width:240px;max-width:72vw;height:auto;display:block;margin:0 auto}
+.splash-title,.splash-subtitle{display:none}
 
 /* 横スワイプのアニメーション */
 .swipe-exit-left{transform:translateX(-100%);transition:transform .15s ease-in}
@@ -890,7 +885,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   display:inline-block;
   background:#0877bd;
   color:#ffffff;
-  font-size:calc(9.00000009px * var(--font-scale));
+  font-size:calc(9px * var(--font-scale));
   font-weight:900;
   padding:3px 8px;
   border-radius:999px;
