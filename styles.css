@@ -78,7 +78,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   box-sizing:border-box;
 }
 
-/* スプラッシュ（ロード）画面（背景画像の底辺を画面下端に合わせる・ロゴ周り透明・下文字なし） */
+/* スプラッシュ（ロード）画面（背景画像の底辺を画面下端に合わせる・ロゴ周り透明・徐々に拡大） */
 .splash-screen{
   position:fixed;
   inset:0;
@@ -110,7 +110,24 @@ body:has(#stationGate:not([hidden])) .app-main{
   padding:20px;
   background:transparent;
 }
-.splash-logo{width:240px;max-width:72vw;height:auto;display:block;margin:0 auto}
+@keyframes splashLogoGrow{
+  0%{
+    opacity:0.4;
+    transform:scale(0.86);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+.splash-logo{
+  width:240px;
+  max-width:72vw;
+  height:auto;
+  display:block;
+  margin:0 auto;
+  animation:splashLogoGrow 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 .splash-title,.splash-subtitle{display:none}
 
 /* 横スワイプのアニメーション */
