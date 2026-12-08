@@ -972,7 +972,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   overflow:hidden;
   box-shadow:0 2px 0 rgba(47, 42, 36, 0.08);
 }
-.area-spot-photo-wrap{width:100%;height:165px;background:#e6dfd3;overflow:hidden}
+.area-spot-photo-wrap{width:100%;height:185px;background:#e6dfd3;overflow:hidden}
 .area-spot-photo{width:100%;height:100%;object-fit:cover;display:block}
 .area-spot-body{padding:11px 13px}
 .area-spot-category{
@@ -988,3 +988,87 @@ body:has(#stationGate:not([hidden])) .app-main{
 .area-spot-body h4{margin:2px 0 4px;font-size:calc(15px * var(--font-scale));color:var(--ink)}
 .area-spot-distance{margin:0 0 5px;font-size:calc(11px * var(--font-scale));font-weight:800;color:var(--orange)}
 .area-spot-desc{margin:0;font-size:calc(11px * var(--font-scale));line-height:1.55;color:#574e44}
+
+/* おすすめスポット 1枚ずつ切り替わる横スワイプスライダー */
+.area-spot-slider-wrap{
+  position:relative;
+  width:100%;
+  height:185px;
+  background:#e6dfd3;
+  overflow:hidden;
+}
+.area-spot-slider-track{
+  display:flex;
+  width:100%;
+  height:100%;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.area-spot-slider-track::-webkit-scrollbar{
+  display:none;
+}
+.area-spot-slide{
+  flex:0 0 100%;
+  width:100%;
+  height:100%;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+.area-spot-photo-badge{
+  position:absolute;
+  top:9px;
+  right:9px;
+  background:rgba(47, 42, 36, 0.78);
+  color:#fffdf8;
+  font-size:calc(10px * var(--font-scale));
+  font-weight:900;
+  padding:3px 9px;
+  border-radius:999px;
+  pointer-events:none;
+}
+.slider-dots{
+  position:absolute;
+  left:50%;
+  bottom:9px;
+  transform:translateX(-50%);
+  display:flex;
+  gap:6px;
+  padding:4px 9px;
+  border-radius:999px;
+  background:rgba(47, 42, 36, 0.45);
+  pointer-events:none;
+}
+.slider-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:rgba(255, 253, 248, 0.5);
+  transition:transform 0.2s, background-color 0.2s;
+}
+.slider-dot.active{
+  background:#fffdf8;
+  transform:scale(1.25);
+}
+.slider-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:50%;
+  background:rgba(47, 42, 36, 0.55);
+  color:#fffdf8;
+  font-size:18px;
+  font-weight:900;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  z-index:2;
+}
+.slider-arrow.prev{left:8px}
+.slider-arrow.next{right:8px}
