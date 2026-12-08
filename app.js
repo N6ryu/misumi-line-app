@@ -68,7 +68,7 @@ const STATION_AREA_GUIDES = {
         name: "波多浦海岸",
         distance: "駅から徒歩約5分",
         desc: "波静かな内海沿いの散策路。夕暮れ時には美しい海景色が広がります。",
-        photo: "./assets/spot-hataura-1.jpg"
+        photo: "./assets/spo-hataura-1.jpg"
       }
     ]
   },
