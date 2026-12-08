@@ -51,7 +51,7 @@ const STATION_AREA_GUIDES = {
         name: "海のピラミッド（三角港フェリーターミナル）",
         distance: "駅から徒歩約2分",
         desc: "巻貝のような独特な外観の展望施設。頂上からは天草の島々と三角ノ瀬戸を一望できます。",
-        photo: "./assets/spot-misumi-2.jpg"
+        photo: "./assets/train-icon2.png"
       }
     ]
   },
