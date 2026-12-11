@@ -95,8 +95,8 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約10分",
         desc: "春は桜、初夏は新緑やあじさいが楽しめるダム湖周辺の自然スポット。",
         photos: [
-          "./assets/ishiuchidamu1.jpg"
-          "./assets/ishiuchidamu2.jpg" 
+          "./assets/ishiuchidamu1.jpg",
+          "./assets/ishiuchidamu2.jpg"
         ]
       }
     ]
