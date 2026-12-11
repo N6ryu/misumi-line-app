@@ -552,10 +552,14 @@ const routeSide=t=>(t.derivedDirection||t.rawDirection)==="上り"?"up":"down";
 
 function trainChip(t){
   const side=routeSide(t);
-  const icon=side==="up"?"./assets/student_train.gif?v=40":"./assets/student_train.gif?v=40";
+  const icon="./assets/student_train.gif?v=40";
   const state=t.operationalState==="出発待ち"?`出発待ち ${t.inferredDeparture||""}`.trim():t.nickname;
+  const dirLabel=side==="up"?"↑：上り方面":"↓：下り方面";
   return `<button class="track-train ${side} ${t.operationalState==="出発待ち"?"waiting":""}" data-train="${t.id}">
-    <img class="train-gif" src="${icon}" alt="${side==="up"?"上り":"下り"}列車">
+    <span class="train-gif-col">
+      <img class="train-gif" src="${icon}" alt="${side==="up"?"上り":"下り"}列車">
+      <span class="train-dir-caption ${side}">${dirLabel}</span>
+    </span>
     <span class="train-chip-copy"><strong>${t.id}</strong><small>${state}</small></span>
   </button>`;
 }
@@ -756,7 +760,8 @@ function renderRouteAndMarkers(){
     const p=mapScreenPoint(s.lat,s.lng);
     const isSelected = s.name === selectedStation;
     return `<g class="map-station-group ${isSelected ? "selected" : ""}" data-station-map="${s.name}">
-      <circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"></circle>
+      <circle cx="${p.x}" cy="${p.y}" r="26" fill="transparent"></circle>
+      <rect x="${p.x + 8}" y="${p.y - 22}" width="68" height="26" fill="transparent"></rect>
       <circle cx="${p.x}" cy="${p.y}" r="${isSelected ? 12 : 9}" class="map-station-icon-ring"></circle>
       <circle cx="${p.x}" cy="${p.y}" r="${isSelected ? 5.5 : 4.5}" class="map-station-icon-core"></circle>
       <text x="${p.x + (isSelected ? 14 : 11)}" y="${p.y - 7}" class="map-station-label">${s.name}</text>
@@ -768,14 +773,16 @@ function renderRouteAndMarkers(){
   markers.innerHTML=loadedTrains.map(t=>{
     const p=mapScreenPoint(t.latitude,t.longitude);
     const side=routeSide(t);
-    const icon=side==="up"?"./assets/student_train.gif?v=40":"./assets/student_train.gif?v=40";
-    const arrow = side === "up" ? "↑" : "↓";
+    const icon="./assets/student_train.gif?v=40";
+    const dirLabel = side === "up" ? "↑：上り方面" : "↓：下り方面";
     const dirTitle = side === "up" ? "上り（熊本方面）" : "下り（三角方面）";
     const label=t.operationalState==="出発待ち" ? `出発待ち ${t.inferredDeparture||""}`.trim() : t.id;
     return `<button class="simple-train-marker ${side}" data-train="${t.id}" title="${dirTitle}" style="left:${p.x}px;top:${p.y}px">
-      <span class="train-dir-arrow ${side}">${arrow}</span>
-      <img src="${icon}" alt="${t.id}">
-      <span>${label}</span>
+      <span class="map-train-top">
+        <img src="${icon}" alt="${t.id}">
+        <strong>${label}</strong>
+      </span>
+      <span class="map-train-dir-caption ${side}">${dirLabel}</span>
     </button>`;
   }).join("");
 
@@ -844,7 +851,7 @@ function setupSimpleMapInteraction(){
   map.addEventListener("pointermove",e=>{
     if(!simpleMapState.dragging || isPinching)return;
     const dx=e.clientX-simpleMapState.startX, dy=e.clientY-simpleMapState.startY;
-    if (Math.hypot(dx, dy) > 8) {
+    if (Math.hypot(dx, dy) > 15) {
       simpleMapState.moved = true;
     }
     if (!simpleMapState.moved) return;
