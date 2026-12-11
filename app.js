@@ -55,7 +55,7 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約2分",
         desc: "巻貝のような独特な外観の展望施設。頂上からは天草の島々と三角ノ瀬戸を一望できます。",
         photos: [
-          "./assets/student-misumi-station2.png",
+          "./assets/spot-misumi-2.jpg",
           "./assets/train-icon2.png"
         ]
       }
@@ -347,31 +347,97 @@ function updateDynamicBg(viewType) {
   }
 }
 
-function setView(i){
-  currentView=Math.max(0,Math.min(2,i));
-  if (gate) gate.hidden=true;
-  views.forEach((v,n)=>v.classList.toggle("active",n===currentView));
-  navButtons.forEach((b,n)=>b.classList.toggle("active",n===currentView));
-  
+let isViewAnimating = false;
+
+function applyViewContent(i) {
+  currentView = i;
+  if (gate) gate.hidden = true;
+  views.forEach((v, n) => v.classList.toggle("active", n === currentView));
+  navButtons.forEach((b, n) => b.classList.toggle("active", n === currentView));
   updateDynamicBg(currentView);
 
-  if(currentView===0){
-    if(positionDisplayMode==="list" && selectedStation) setTimeout(()=>scrollToSelectedStation(false),80);
-    if(positionDisplayMode==="map"){
+  if (currentView === 0) {
+    if (positionDisplayMode === "list" && selectedStation) setTimeout(() => scrollToSelectedStation(false), 60);
+    if (positionDisplayMode === "map") {
       const scroller = document.getElementById("positionScroller");
       if (scroller) scroller.scrollTo({ top: 0, behavior: "auto" });
-      setTimeout(()=>{ resetSimpleMapToRoute(); renderSimpleMap(); },80);
+      setTimeout(() => { resetSimpleMapToRoute(); renderSimpleMap(); }, 60);
     }
   }
-  if(currentView===1){
-    if(selectedStation) setTimetableStation(selectedStation);
+  if (currentView === 1) {
+    if (selectedStation) setTimetableStation(selectedStation);
     renderTimetable();
   }
-  if(currentView===2){
+  if (currentView === 2) {
     renderStationAreaGuide();
-    setTimeout(()=>scrollToAreaStation(false),80);
+    setTimeout(() => scrollToAreaStation(false), 60);
   }
 }
+
+function setView(i, slideDirection = null) {
+  const nextIndex = Math.max(0, Math.min(2, i));
+  if (nextIndex === currentView && gate && gate.hidden) return;
+  if (isViewAnimating) return;
+
+  // スライド指定がない場合（下部ナビタップ時）は即時切替
+  if (!slideDirection || !views[currentView] || !views[nextIndex]) {
+    applyViewContent(nextIndex);
+    return;
+  }
+
+  isViewAnimating = true;
+  const prevView = views[currentView];
+  const nextView = views[nextIndex];
+
+  // 退場方向・入場初期位置のセット
+  const exitClass = slideDirection === "left" ? "swipe-exit-left" : "swipe-exit-right";
+  const enterStartClass = slideDirection === "left" ? "swipe-enter-right" : "swipe-enter-left";
+
+  // 次画面のコンテンツを先に準備して画面外に配置
+  currentView = nextIndex;
+  navButtons.forEach((b, n) => b.classList.toggle("active", n === currentView));
+  updateDynamicBg(currentView);
+
+  if (currentView === 0) {
+    if (positionDisplayMode === "list" && selectedStation) scrollToSelectedStation(false);
+    if (positionDisplayMode === "map") {
+      const scroller = document.getElementById("positionScroller");
+      if (scroller) scroller.scrollTo({ top: 0, behavior: "auto" });
+      resetSimpleMapToRoute();
+      renderSimpleMap();
+    }
+  } else if (currentView === 1) {
+    if (selectedStation) setTimetableStation(selectedStation);
+    renderTimetable();
+  } else if (currentView === 2) {
+    renderStationAreaGuide();
+    scrollToAreaStation(false);
+  }
+
+  nextView.classList.add("active", "is-sliding", enterStartClass);
+  prevView.classList.add("is-sliding");
+
+  // 強制リフローして初期位置を確定させてからスライド開始
+  void nextView.offsetWidth;
+
+  requestAnimationFrame(() => {
+    prevView.classList.add(exitClass);
+    nextView.classList.remove(enterStartClass);
+    nextView.classList.add("swipe-enter-active");
+
+    if (currentView === 2) scrollToAreaStation(false);
+    if (currentView === 0 && positionDisplayMode === "list" && selectedStation) {
+      scrollToSelectedStation(false);
+    }
+  });
+
+  setTimeout(() => {
+    prevView.classList.remove("active", "is-sliding", "swipe-exit-left", "swipe-exit-right");
+    nextView.classList.remove("is-sliding", "swipe-enter-left", "swipe-enter-right", "swipe-enter-active");
+    isViewAnimating = false;
+  }, 320);
+}
+
 navButtons.forEach(b=>b.addEventListener("click",()=>setView(Number(b.dataset.target))));
 
 function showGate(){
@@ -1051,12 +1117,12 @@ document.getElementById("stationModalClose")?.addEventListener("click", closeSta
 stationModalBackdrop?.addEventListener("click", closeStationModal);
 stationFab?.addEventListener("click", showGate);
 
-/* 文字サイズ切替 */
+/* 文字サイズ切替（標準を1.1倍ベースに設定） */
 let fontScaleIndex = 0;
 const fontScales = [
-  { scale: 1, label: "文字：標準" },
-  { scale: 1.15, label: "文字：大" },
-  { scale: 1.3, label: "文字：特大" }
+  { scale: 1.1, label: "文字：標準" },
+  { scale: 1.26, label: "文字：大" },
+  { scale: 1.42, label: "文字：特大" }
 ];
 document.getElementById("fontBtn")?.addEventListener("click", () => {
   fontScaleIndex = (fontScaleIndex + 1) % fontScales.length;
@@ -1066,14 +1132,14 @@ document.getElementById("fontBtn")?.addEventListener("click", () => {
   if (btn) btn.textContent = current.label;
 });
 
-/* 横スワイプでタブ切替（地図＆写真スライダー操作中は除外） */
+/* 横スワイプでスライドしながらタブ切替（地図＆写真スライダー操作中は除外） */
 function setupContentSwipe() {
   const mainEl = document.querySelector(".app-main");
   if (!mainEl) return;
   let startX = 0, startY = 0, tracking = false;
 
   mainEl.addEventListener("touchstart", e => {
-    if (gate && !gate.hidden) return;
+    if ((gate && !gate.hidden) || isViewAnimating) return;
     if (e.target.closest("#simpleMap, [data-spot-slider]")) return;
     if (e.touches.length !== 1) return;
     startX = e.touches[0].clientX;
@@ -1087,9 +1153,9 @@ function setupContentSwipe() {
     if (e.changedTouches.length !== 1) return;
     const dx = e.changedTouches[0].clientX - startX;
     const dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      if (dx < 0 && currentView < 2) setView(currentView + 1);
-      if (dx > 0 && currentView > 0) setView(currentView - 1);
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      if (dx < 0 && currentView < 2) setView(currentView + 1, "left");
+      if (dx > 0 && currentView > 0) setView(currentView - 1, "right");
     }
   }, { passive: true });
 }
