@@ -34,7 +34,7 @@ const menuSpotData = {
 const STATION_AREA_GUIDES = {
   "三角": {
     stationName: "三角駅",
-    stationPhoto: "./assets/station-misumi.jpg",
+    stationPhoto: "./assets/misumieki_home.jpg",
     stationPhotoCaption: "三角駅 駅舎",
     stationTag: "終着駅・海辺の駅",
     stationDesc: "海に面した三角線の終着駅。南蛮風の駅舎や「海のピラミッド」が目の前に広がります。",
@@ -56,8 +56,8 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約2分",
         desc: "巻貝のような独特な外観の展望施設。頂上からは天草の島々と三角ノ瀬戸を一望できます。",
         photos: [
-          "./assets/spot-misumi-2.jpg",
-          "./assets/train-icon2.png"
+          "./assets/misumitower_naibu.png",
+          "./assets/misumitower.png"
         ]
       }
     ]
@@ -83,7 +83,7 @@ const STATION_AREA_GUIDES = {
   },
   "石打ダム": {
     stationName: "石打ダム駅",
-    stationPhoto: "./assets/station-ishiuchidam.jpg",
+    stationPhoto: "./assets/ishiuchieki_home.JPG",
     stationPhotoCaption: "石打ダム駅 駅舎",
     stationTag: "山あいの駅",
     stationDesc: "緑豊かな山間に位置し、石打ダム資料館や自然公園への最寄り駅です。",
@@ -95,14 +95,15 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約10分",
         desc: "春は桜、初夏は新緑やあじさいが楽しめるダム湖周辺の自然スポット。",
         photos: [
-          "./assets/spot-ishiuchidam-1.jpg"
+          "./assets/ishiuchidamu1.jpg"
+          "./assets/ishiuchidamu2.jpg" 
         ]
       }
     ]
   },
   "赤瀬": {
     stationName: "赤瀬駅",
-    stationPhoto: "./assets/station-akase.jpg",
+    stationPhoto: "./assets/akase_home.jpg",
     stationPhotoCaption: "赤瀬駅 駅舎",
     stationTag: "海岸沿いの秘境駅風",
     stationDesc: "トンネルと海の間にある小さな駅。ホームから海を間近に望めます。",
@@ -150,7 +151,7 @@ const STATION_AREA_GUIDES = {
   },
   "肥後長浜": {
     stationName: "肥後長浜駅",
-    stationPhoto: "./assets/station-higonagahama.jpg",
+    stationPhoto: "./assets/higonagahama_ekisha.jpg",
     stationPhotoCaption: "肥後長浜駅 駅舎",
     stationTag: "有明海を望む駅",
     stationDesc: "有明海と雲仙普賢岳を対岸に望む海沿いの駅です。",
@@ -162,7 +163,7 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約3分",
         desc: "晴れた日には海越しに長崎県の雲仙岳がくっきりと見えるビューポイント。",
         photos: [
-          "./assets/spot-higonagahama-1.jpg"
+          "./assets/higonagahama_neko.jpg"
         ]
       }
     ]
@@ -188,7 +189,7 @@ const STATION_AREA_GUIDES = {
   },
   "緑川": {
     stationName: "緑川駅",
-    stationPhoto: "./assets/station-midorikawa.jpg",
+    stationPhoto: "./assets/midorikawa_ekikan.jpg",
     stationPhotoCaption: "緑川駅 駅舎",
     stationTag: "田園と川の駅",
     stationDesc: "一級河川・緑川の南側に位置する、のどかな田園風景の中の駅です。",
@@ -207,7 +208,7 @@ const STATION_AREA_GUIDES = {
   },
   "宇土": {
     stationName: "宇土駅",
-    stationPhoto: "./assets/station-uto.jpg",
+    stationPhoto: "./assets/uto-station.jpg",
     stationPhotoCaption: "宇土駅 駅舎",
     stationTag: "鹿児島本線との分岐駅",
     stationDesc: "JR鹿児島本線と三角線が分岐する乗換駅。駅周辺には商業施設も充実しています。",
@@ -219,7 +220,7 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約25分・車約6分",
         desc: "小西行長が築いた城跡。高台から宇土市街や有明海方面を見渡せます。",
         photos: [
-          "./assets/spot-uto-1.jpg"
+          "./assets/utomochi.JPG"
         ]
       }
     ]
