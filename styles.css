@@ -330,13 +330,13 @@ body:has(#stationGate:not([hidden])) .app-main{
 .route-node{
   display:grid;
   grid-template-columns:1fr 96px 1fr;
-  min-height:72px;
+  min-height:78px;
   align-items:start;
   position:relative;
   opacity:1 !important;
 }
 .side{display:flex;justify-content:center;padding:4px}
-.center-station{position:relative;border:0;background:transparent;min-height:72px;display:flex;flex-direction:column;align-items:center;z-index:2;cursor:pointer}
+.center-station{position:relative;border:0;background:transparent;min-height:78px;display:flex;flex-direction:column;align-items:center;z-index:2;cursor:pointer}
 .center-station::after{
   content:"";
   position:absolute;
@@ -388,17 +388,17 @@ body:has(#stationGate:not([hidden])) .app-main{
   border-color:var(--orange);
 }
 
-/* 切符・荷札風の列車チップ */
+/* 切符・荷札風の列車チップ（GIFの下に「↓：下り方面」表示） */
 .track-train{
   border:1.5px solid #cbbda8;
   background:var(--paper);
   border-radius:14px;
-  min-width:88px;
-  max-width:124px;
+  min-width:96px;
+  max-width:132px;
   padding:6px 7px;
   display:grid;
   grid-template-columns:auto 1fr;
-  column-gap:5px;
+  column-gap:6px;
   align-items:center;
   box-shadow:0 3px 0 rgba(47,42,36,.15);
   cursor:pointer;
@@ -408,7 +408,23 @@ body:has(#stationGate:not([hidden])) .app-main{
 .track-train:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(47,42,36,.15)}
 .track-train.down{border-left:5px solid var(--orange)}
 .track-train.up{border-right:5px solid var(--blue)}
-.train-gif{width:23px;height:23px;object-fit:contain}
+.train-gif-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+}
+.train-gif{width:24px;height:24px;object-fit:contain;display:block}
+.train-dir-caption{
+  font-size:calc(7.5px * var(--font-scale));
+  font-weight:900;
+  line-height:1.1;
+  padding:1px 4px;
+  border-radius:5px;
+  white-space:nowrap;
+}
+.train-dir-caption.up{background:var(--blue-soft);color:var(--blue)}
+.train-dir-caption.down{background:#fff1e2;color:#c25f0c}
 .train-chip-copy{display:grid;min-width:0}
 .track-train strong{font-size:calc(12px * var(--font-scale));text-align:left;color:var(--ink)}
 .track-train small{font-size:calc(8.5px * var(--font-scale));color:var(--muted);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -528,18 +544,19 @@ body:has(#stationGate:not([hidden])) .app-main{
 }
 .map-note{margin:0;padding:9px 12px;font-size:calc(10px * var(--font-scale));color:var(--muted);background:var(--paper);border-top:1px dashed var(--line)}
 
-/* 地図上の列車マーカー＆進行方向矢印 */
+/* 地図上の列車マーカー（GIFの下に「↓：下り方面」表示） */
 .simple-train-marker{
   position:absolute;
   transform:translate(-50%,-50%);
   border:1.5px solid #1e6b9c;
   background:var(--paper);
-  border-radius:999px;
-  padding:4px 9px 4px 5px;
+  border-radius:13px;
+  padding:4px 8px;
   display:inline-flex;
+  flex-direction:column;
   align-items:center;
-  gap:4px;
-  font-size:calc(11px * var(--font-scale));
+  gap:2px;
+  font-size:calc(10.5px * var(--font-scale));
   font-weight:900;
   color:var(--ink);
   box-shadow:0 3px 0 rgba(47,42,36,.18);
@@ -549,22 +566,22 @@ body:has(#stationGate:not([hidden])) .app-main{
   pointer-events:auto;
   opacity:1 !important;
 }
-.simple-train-marker img{width:20px;height:20px;object-fit:contain}
-.train-dir-arrow{
+.simple-train-marker.down{border-color:var(--orange)}
+.map-train-top{
   display:inline-flex;
   align-items:center;
-  justify-content:center;
-  width:16px;
-  height:16px;
-  border-radius:50%;
-  font-size:calc(11px * var(--font-scale));
-  font-weight:900;
-  line-height:1;
-  color:#fffdf8;
-  flex:0 0 auto;
+  gap:4px;
 }
-.train-dir-arrow.up{background:var(--blue)}
-.train-dir-arrow.down{background:var(--orange)}
+.simple-train-marker img{width:20px;height:20px;object-fit:contain;display:block}
+.map-train-dir-caption{
+  font-size:calc(8px * var(--font-scale));
+  font-weight:900;
+  line-height:1.1;
+  padding:1px 5px;
+  border-radius:5px;
+}
+.map-train-dir-caption.up{background:var(--blue-soft);color:var(--blue)}
+.map-train-dir-caption.down{background:#fff1e2;color:#c25f0c}
 
 /* =========================================
    時刻表（駅掲出の時刻表風）
