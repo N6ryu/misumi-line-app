@@ -388,47 +388,59 @@ body:has(#stationGate:not([hidden])) .app-main{
   border-color:var(--orange);
 }
 
-/* 切符・荷札風の列車チップ（GIFの下に「↓：下り方面」表示） */
+/* 列車チップ（白塗り・枠線なしの透過表示） */
 .track-train{
-  border:1.5px solid #cbbda8;
-  background:var(--paper);
-  border-radius:14px;
-  padding:6px 8px;
+  border:0;
+  background:transparent;
+  border-radius:0;
+  padding:4px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
-  box-shadow:0 3px 0 rgba(47,42,36,.15);
+  gap:5px;
+  box-shadow:none;
   cursor:pointer;
   opacity:1 !important;
   transition:transform 0.12s ease;
 }
 .track-train.compact{
-  min-width:74px;
-  padding:6px 9px;
+  min-width:auto;
+  padding:4px;
 }
-.track-train:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(47,42,36,.15)}
-.track-train.down{border-left:5px solid var(--orange)}
-.track-train.up{border-right:5px solid var(--blue)}
+.track-train:active{transform:translateY(2px)}
 .train-gif-col{
   display:flex;
   flex-direction:column;
   align-items:center;
   gap:3px;
 }
-.train-gif{width:26px;height:26px;object-fit:contain;display:block}
+.train-gif{
+  width:32px;
+  height:32px;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 2px 3px rgba(47,42,36,.25));
+}
 .train-dir-caption{
-  font-size:calc(8px * var(--font-scale));
+  font-size:calc(8.5px * var(--font-scale));
   font-weight:900;
   line-height:1.1;
-  padding:2px 5px;
-  border-radius:5px;
+  padding:2px 6px;
+  border-radius:6px;
   white-space:nowrap;
+  box-shadow:0 1px 3px rgba(47,42,36,.15);
 }
 .train-dir-caption.up{background:var(--blue-soft);color:var(--blue)}
 .train-dir-caption.down{background:#fff1e2;color:#c25f0c}
-.train-chip-copy{display:grid;min-width:0}
-.track-train strong{font-size:calc(10.5px * var(--font-scale));text-align:left;color:var(--ink)}
+.train-chip-copy{
+  display:grid;
+  min-width:0;
+  background:rgba(255,253,248,.92);
+  padding:3px 6px;
+  border-radius:7px;
+  box-shadow:0 1px 3px rgba(47,42,36,.14);
+}
+.track-train strong{font-size:calc(10px * var(--font-scale));text-align:left;color:var(--ink)}
 
 /* 運行状況バナー＆トップ駅選択カード */
 .operation-banner{
@@ -545,14 +557,14 @@ body:has(#stationGate:not([hidden])) .app-main{
 }
 .map-note{margin:0;padding:9px 12px;font-size:calc(10px * var(--font-scale));color:var(--muted);background:var(--paper);border-top:1px dashed var(--line)}
 
-/* 地図上の列車マーカー（GIFの下に「↓：下り方面」表示） */
+/* 地図上の列車マーカー（白塗り・枠線なしの透過表示） */
 .simple-train-marker{
   position:absolute;
   transform:translate(-50%,-50%);
-  border:1.5px solid #1e6b9c;
-  background:var(--paper);
-  border-radius:13px;
-  padding:4px 8px;
+  border:0;
+  background:transparent;
+  border-radius:0;
+  padding:2px;
   display:inline-flex;
   flex-direction:column;
   align-items:center;
@@ -560,26 +572,38 @@ body:has(#stationGate:not([hidden])) .app-main{
   font-size:calc(10.5px * var(--font-scale));
   font-weight:900;
   color:var(--ink);
-  box-shadow:0 3px 0 rgba(47,42,36,.18);
+  box-shadow:none;
   z-index:4;
   white-space:nowrap;
   cursor:pointer;
   pointer-events:auto;
   opacity:1 !important;
 }
-.simple-train-marker.down{border-color:var(--orange)}
 .map-train-top{
   display:inline-flex;
   align-items:center;
   gap:4px;
 }
-.simple-train-marker img{width:22px;height:22px;object-fit:contain;display:block}
+.map-train-top strong{
+  background:rgba(255,253,248,.92);
+  padding:1px 5px;
+  border-radius:5px;
+  box-shadow:0 1px 2px rgba(47,42,36,.16);
+}
+.simple-train-marker img{
+  width:28px;
+  height:28px;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 2px 3px rgba(47,42,36,.28));
+}
 .map-train-dir-caption{
   font-size:calc(8px * var(--font-scale));
   font-weight:900;
   line-height:1.1;
-  padding:1px 5px;
+  padding:2px 5px;
   border-radius:5px;
+  box-shadow:0 1px 2px rgba(47,42,36,.16);
 }
 .map-train-dir-caption.up{background:var(--blue-soft);color:var(--blue)}
 .map-train-dir-caption.down{background:#fff1e2;color:#c25f0c}
