@@ -38,7 +38,7 @@ const STATION_AREA_GUIDES = {
     stationPhotoCaption: "三角駅 駅舎",
     stationTag: "終着駅・海辺の駅",
     stationDesc: "海に面した三角線の終着駅。南蛮風の駅舎や「海のピラミッド」が目の前に広がります。",
-    stationMeta: "トイレ：あるかも？ / 観光案内所：駅隣接 / バス・フェリー連絡",
+    stationMeta: "トイレ：あり / 観光案内所：駅隣接 / バス・フェリー連絡",
     spots: [
       {
         category: "世界遺産・歴史",
@@ -553,14 +553,15 @@ const routeSide=t=>(t.derivedDirection||t.rawDirection)==="上り"?"up":"down";
 function trainChip(t){
   const side=routeSide(t);
   const icon="./assets/student_train.gif?v=40";
-  const state=t.operationalState==="出発待ち"?`出発待ち ${t.inferredDeparture||""}`.trim():(t.nickname||"普通列車");
+  const isWaiting=t.operationalState==="出発待ち";
+  const state=isWaiting?`出発待ち ${t.inferredDeparture||""}`.trim():"";
   const dirLabel=side==="up"?"↑：上り方面":"↓：下り方面";
-  return `<button class="track-train ${side} ${t.operationalState==="出発待ち"?"waiting":""}" data-train="${t.id}">
+  return `<button class="track-train ${side} ${isWaiting?"waiting":"compact"}" data-train="${t.id}">
     <span class="train-gif-col">
       <img class="train-gif" src="${icon}" alt="${side==="up"?"上り":"下り"}列車">
       <span class="train-dir-caption ${side}">${dirLabel}</span>
     </span>
-    <span class="train-chip-copy"><strong>${state}</strong></span>
+    ${state?`<span class="train-chip-copy"><strong>${state}</strong></span>`:""}
   </button>`;
 }
 
@@ -657,6 +658,8 @@ function openStationInfo(name){
 
 function openTrainDetail(id){
   const t=loadedTrains.find(x=>x.id===id);if(!t)return;
+  const side=routeSide(t);
+  const sheetHeading=side==="up"?"上り列車（熊本方面）":"下り列車（三角方面）";
   const rows=t.timetable.map((r,i)=>{
     const isStart=i===0&&t.operationalState==="出発待ち";
     const final=i===t.timetable.length-1&&!isStart;
@@ -667,7 +670,7 @@ function openTrainDetail(id){
       <b>${time||"—"}</b><em>${isStart?"発":(final?"着":"発")}</em>
     </div>`;
   }).join("");
-  openSheet(`${t.nickname || "普通列車"}`,`
+  openSheet(sheetHeading,`
     <div class="train-detail-summary">
       <div><span>現在位置</span><strong>${t.currentStation===t.nextStation?t.currentStation+"駅":t.currentStation+" → "+t.nextStation}</strong></div>
       <div><span>方面</span><strong>${t.displayDirection}</strong></div>
@@ -776,7 +779,7 @@ function renderRouteAndMarkers(){
     const icon="./assets/student_train.gif?v=40";
     const dirLabel = side === "up" ? "↑：上り方面" : "↓：下り方面";
     const dirTitle = side === "up" ? "上り（熊本方面）" : "下り（三角方面）";
-    const label=t.operationalState==="出発待ち" ? `出発待ち ${t.inferredDeparture||""}`.trim() : (t.nickname || "");
+    const label=t.operationalState==="出発待ち" ? `出発待ち ${t.inferredDeparture||""}`.trim() : "";
     return `<button class="simple-train-marker ${side}" data-train="${t.id}" title="${dirTitle}" style="left:${p.x}px;top:${p.y}px">
       <span class="map-train-top">
         <img src="${icon}" alt="${dirTitle}">
