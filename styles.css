@@ -393,17 +393,19 @@ body:has(#stationGate:not([hidden])) .app-main{
   border:1.5px solid #cbbda8;
   background:var(--paper);
   border-radius:14px;
-  min-width:96px;
-  max-width:132px;
-  padding:6px 7px;
-  display:grid;
-  grid-template-columns:auto 1fr;
-  column-gap:6px;
+  padding:6px 8px;
+  display:inline-flex;
   align-items:center;
+  justify-content:center;
+  gap:6px;
   box-shadow:0 3px 0 rgba(47,42,36,.15);
   cursor:pointer;
   opacity:1 !important;
   transition:transform 0.12s ease;
+}
+.track-train.compact{
+  min-width:74px;
+  padding:6px 9px;
 }
 .track-train:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(47,42,36,.15)}
 .track-train.down{border-left:5px solid var(--orange)}
@@ -412,22 +414,21 @@ body:has(#stationGate:not([hidden])) .app-main{
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:2px;
+  gap:3px;
 }
-.train-gif{width:24px;height:24px;object-fit:contain;display:block}
+.train-gif{width:26px;height:26px;object-fit:contain;display:block}
 .train-dir-caption{
-  font-size:calc(7.5px * var(--font-scale));
+  font-size:calc(8px * var(--font-scale));
   font-weight:900;
   line-height:1.1;
-  padding:1px 4px;
+  padding:2px 5px;
   border-radius:5px;
   white-space:nowrap;
 }
 .train-dir-caption.up{background:var(--blue-soft);color:var(--blue)}
 .train-dir-caption.down{background:#fff1e2;color:#c25f0c}
 .train-chip-copy{display:grid;min-width:0}
-.track-train strong{font-size:calc(12px * var(--font-scale));text-align:left;color:var(--ink)}
-.track-train small{font-size:calc(8.5px * var(--font-scale));color:var(--muted);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-train strong{font-size:calc(10.5px * var(--font-scale));text-align:left;color:var(--ink)}
 
 /* 運行状況バナー＆トップ駅選択カード */
 .operation-banner{
@@ -572,7 +573,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   align-items:center;
   gap:4px;
 }
-.simple-train-marker img{width:20px;height:20px;object-fit:contain;display:block}
+.simple-train-marker img{width:22px;height:22px;object-fit:contain;display:block}
 .map-train-dir-caption{
   font-size:calc(8px * var(--font-scale));
   font-weight:900;
