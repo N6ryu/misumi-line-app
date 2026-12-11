@@ -11,7 +11,7 @@
   --blue-soft:#e8f2f8;
   --orange:#d97724;
   --green:#247a57;
-  --font-scale:1;
+  --font-scale:1.1;
   --head-h:68px;
   --nav-h:74px;
   --app-max-w:480px;
@@ -58,13 +58,13 @@ button{font:inherit;color:inherit}
 .header-text-logo{display:block;height:26px;max-width:100%;width:auto;object-fit:contain}
 .eyebrow,.kicker{
   margin:0;
-  font-size:calc(9px*var(--font-scale));
+  font-size:calc(9px * var(--font-scale));
   font-weight:900;
   letter-spacing:.08em;
   color:#857766;
 }
-h1{margin:0;font-size:calc(16px*var(--font-scale));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prototype-chip{font-size:10px;font-weight:900;padding:4px 8px;border-radius:999px;background:#efe6d6;color:#6e6253}
+h1{margin:0;font-size:calc(16px * var(--font-scale));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prototype-chip{font-size:calc(10px * var(--font-scale));font-weight:900;padding:4px 8px;border-radius:999px;background:#efe6d6;color:#6e6253}
 .font-btn{
   border:2px solid #185882;
   border-radius:12px;
@@ -72,7 +72,7 @@ h1{margin:0;font-size:calc(16px*var(--font-scale));white-space:nowrap;overflow:h
   color:#fffdf8;
   font-weight:900;
   padding:7px 10px;
-  font-size:calc(11px*var(--font-scale));
+  font-size:calc(11px * var(--font-scale));
   white-space:nowrap;
   cursor:pointer;
   box-shadow:0 2px 0 #134566;
@@ -92,6 +92,21 @@ body:has(#stationGate:not([hidden])) .app-main{
 
 .view{display:none;height:100%;position:relative;z-index:1}
 .view.active{display:block;opacity:1 !important}
+
+/* 横スワイプ時の画面スライド遷移 */
+.view.is-sliding{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  will-change:transform;
+}
+.swipe-exit-left{transform:translateX(-100%);transition:transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)}
+.swipe-exit-right{transform:translateX(100%);transition:transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)}
+.swipe-enter-left{transform:translateX(-100%)}
+.swipe-enter-right{transform:translateX(100%)}
+.swipe-enter-active{transform:translateX(0);transition:transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)}
+
 .view-scroll,.station-gate-scroll{
   height:100%;
   overflow-y:auto;
@@ -146,13 +161,6 @@ body:has(#stationGate:not([hidden])) .app-main{
   animation:splashLogoGrow 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .splash-title,.splash-subtitle{display:none}
-
-/* 横スワイプのアニメーション */
-.swipe-exit-left{transform:translateX(-100%);transition:transform .15s ease-in}
-.swipe-exit-right{transform:translateX(100%);transition:transform .15s ease-in}
-.swipe-enter-left{transform:translateX(-100%);transition:transform .32s ease-out}
-.swipe-enter-right{transform:translateX(100%);transition:transform .32s ease-out}
-.swipe-enter-active{transform:translateX(0)}
 
 /* 透明の箱（下部スクロール余白用スペーサー） */
 .transparent-box{
@@ -210,8 +218,8 @@ body:has(#stationGate:not([hidden])) .app-main{
   border-radius:20px;
   box-shadow:0 4px 0 rgba(47, 42, 36, .08);
 }
-.page-title h2{font-size:calc(21px*var(--font-scale));margin:2px 0 4px}
-.page-title p{font-size:calc(11px*var(--font-scale));line-height:1.55;color:var(--muted);margin:0}
+.page-title h2{font-size:calc(21px * var(--font-scale));margin:2px 0 4px}
+.page-title p{font-size:calc(11px * var(--font-scale));line-height:1.55;color:var(--muted);margin:0}
 
 /* =========================================
    列車位置タブ：温かみのあるヘッダーカード ＋ 透明路線図
@@ -243,7 +251,7 @@ body:has(#stationGate:not([hidden])) .app-main{
 }
 .route-sticky-head .section-heading h2{
   margin:2px 0 0;
-  font-size:calc(20px*var(--font-scale));
+  font-size:calc(20px * var(--font-scale));
   padding:0;
   background:transparent;
   box-shadow:none;
@@ -280,19 +288,19 @@ body:has(#stationGate:not([hidden])) .app-main{
   color:var(--blue);
   box-shadow:0 2px 0 rgba(47, 42, 36, 0.12);
 }
-.toggle-icon{font-size:15px}
+.toggle-icon{font-size:calc(15px * var(--font-scale))}
 
 /* 藍鉄色の帯見出し */
 .route-columns-head{
   display:grid;
-  grid-template-columns:1fr 94px 1fr;
+  grid-template-columns:1fr 96px 1fr;
   text-align:center;
   align-items:center;
   background:var(--blue);
   color:#fffdf8;
-  min-height:48px;
+  min-height:50px;
   border-top:2px solid #15537a;
-  font-size:calc(10px*var(--font-scale));
+  font-size:calc(10px * var(--font-scale));
   line-height:1.15;
   margin:0;
   padding:0;
@@ -305,11 +313,11 @@ body:has(#stationGate:not([hidden])) .app-main{
 }
 .route-columns-head > span:nth-child(2){
   background:#15537a;
-  font-size:calc(12px*var(--font-scale));
+  font-size:calc(12px * var(--font-scale));
   font-weight:900;
 }
 .route-columns-head b{
-  font-size:calc(11px*var(--font-scale));
+  font-size:calc(11px * var(--font-scale));
   color:#fffdf8;
 }
 
@@ -321,14 +329,14 @@ body:has(#stationGate:not([hidden])) .app-main{
 }
 .route-node{
   display:grid;
-  grid-template-columns:1fr 94px 1fr;
-  min-height:70px;
+  grid-template-columns:1fr 96px 1fr;
+  min-height:72px;
   align-items:start;
   position:relative;
   opacity:1 !important;
 }
 .side{display:flex;justify-content:center;padding:4px}
-.center-station{position:relative;border:0;background:transparent;min-height:70px;display:flex;flex-direction:column;align-items:center;z-index:2;cursor:pointer}
+.center-station{position:relative;border:0;background:transparent;min-height:72px;display:flex;flex-direction:column;align-items:center;z-index:2;cursor:pointer}
 .center-station::after{
   content:"";
   position:absolute;
@@ -357,7 +365,7 @@ body:has(#stationGate:not([hidden])) .app-main{
 }
 /* 駅名標風のラベル */
 .center-station strong{
-  font-size:calc(13px*var(--font-scale));
+  font-size:calc(13px * var(--font-scale));
   margin-top:4px;
   background:var(--paper);
   color:var(--ink);
@@ -386,7 +394,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   background:var(--paper);
   border-radius:14px;
   min-width:88px;
-  max-width:122px;
+  max-width:124px;
   padding:6px 7px;
   display:grid;
   grid-template-columns:auto 1fr;
@@ -402,8 +410,8 @@ body:has(#stationGate:not([hidden])) .app-main{
 .track-train.up{border-right:5px solid var(--blue)}
 .train-gif{width:23px;height:23px;object-fit:contain}
 .train-chip-copy{display:grid;min-width:0}
-.track-train strong{font-size:calc(12px*var(--font-scale));text-align:left;color:var(--ink)}
-.track-train small{font-size:calc(8.5px*var(--font-scale));color:var(--muted);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-train strong{font-size:calc(12px * var(--font-scale));text-align:left;color:var(--ink)}
+.track-train small{font-size:calc(8.5px * var(--font-scale));color:var(--muted);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* 運行状況バナー＆トップ駅選択カード */
 .operation-banner{
@@ -425,8 +433,8 @@ body:has(#stationGate:not([hidden])) .app-main{
   box-shadow:0 0 0 5px rgba(36,122,87,.14);
   flex:0 0 auto;
 }
-.operation-banner strong{display:block;font-size:calc(18px*var(--font-scale));color:#1c6648}
-.operation-banner p{margin:2px 0 0;font-size:calc(10px*var(--font-scale));color:#5d6c63}
+.operation-banner strong{display:block;font-size:calc(18px * var(--font-scale));color:#1c6648}
+.operation-banner p{margin:2px 0 0;font-size:calc(10px * var(--font-scale));color:#5d6c63}
 
 .gate-hero{
   padding:10px 12px;
@@ -436,11 +444,11 @@ body:has(#stationGate:not([hidden])) .app-main{
   border-radius:18px;
   border:1.5px dashed var(--line);
 }
-.gate-hero h2{font-size:calc(22px*var(--font-scale));margin:3px 0 5px}
-.gate-hero p{font-size:calc(11px*var(--font-scale));color:var(--muted);line-height:1.6;margin:0}
+.gate-hero h2{font-size:calc(22px * var(--font-scale));margin:3px 0 5px}
+.gate-hero p{font-size:calc(11px * var(--font-scale));color:var(--muted);line-height:1.6;margin:0}
 
 .tap-note,.sample-badge{
-  font-size:calc(9.5px*var(--font-scale));
+  font-size:calc(9.5px * var(--font-scale));
   font-weight:900;
   color:var(--blue);
   background:var(--blue-soft);
@@ -452,7 +460,7 @@ body:has(#stationGate:not([hidden])) .app-main{
 /* 切符・駅スタンプ風の駅選択ボタン */
 .station-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}
 .station-pick-btn{
-  min-height:52px;
+  min-height:54px;
   border:1.5px solid #cbbda8;
   background:var(--paper);
   border-radius:15px;
@@ -466,7 +474,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   transition:transform 0.08s ease, background-color 0.08s ease;
 }
 .station-pick-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(47,42,36,.12)}
-.station-pick-btn strong{font-size:calc(15px*var(--font-scale))}
+.station-pick-btn strong{font-size:calc(15px * var(--font-scale))}
 .station-mark{
   width:13px;
   height:13px;
@@ -504,7 +512,7 @@ body:has(#stationGate:not([hidden])) .app-main{
 .map-station-icon-ring{fill:#fffdf8;stroke:#1e6b9c;stroke-width:3}
 .map-station-icon-core{fill:#1e6b9c}
 .map-station-group.selected .map-station-icon-ring{fill:#ffe184;stroke:#d97724;stroke-width:3.5}
-.map-station-label{font-size:12px;font-weight:900;fill:#2f2a24;paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px}
+.map-station-label{font-size:calc(12px * var(--font-scale));font-weight:900;fill:#2f2a24;paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px}
 .map-controls{position:absolute;right:10px;bottom:10px;display:grid;gap:6px;z-index:5}
 .map-controls button{
   border:1.5px solid #cbbda8;
@@ -512,11 +520,11 @@ body:has(#stationGate:not([hidden])) .app-main{
   border-radius:12px;
   padding:7px 11px;
   font-weight:900;
-  font-size:12px;
+  font-size:calc(12px * var(--font-scale));
   box-shadow:0 3px 0 rgba(47,42,36,.15);
   cursor:pointer;
 }
-.map-note{margin:0;padding:9px 12px;font-size:calc(10px*var(--font-scale));color:var(--muted);background:var(--paper);border-top:1px dashed var(--line)}
+.map-note{margin:0;padding:9px 12px;font-size:calc(10px * var(--font-scale));color:var(--muted);background:var(--paper);border-top:1px dashed var(--line)}
 
 /* 地図上の列車マーカー＆進行方向矢印 */
 .simple-train-marker{
@@ -529,7 +537,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   display:inline-flex;
   align-items:center;
   gap:4px;
-  font-size:11px;
+  font-size:calc(11px * var(--font-scale));
   font-weight:900;
   color:var(--ink);
   box-shadow:0 3px 0 rgba(47,42,36,.18);
@@ -546,7 +554,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   width:16px;
   height:16px;
   border-radius:50%;
-  font-size:11px;
+  font-size:calc(11px * var(--font-scale));
   font-weight:900;
   line-height:1;
   color:#fffdf8;
@@ -581,9 +589,9 @@ body:has(#stationGate:not([hidden])) .app-main{
   cursor:pointer;
   box-shadow:0 2px 0 rgba(47,42,36,.1);
 }
-.tt-station-button span{font-size:9.5px;color:var(--muted);font-weight:800}
-.tt-station-button strong{font-size:18px;color:var(--ink)}
-.tt-station-button b{font-size:10.5px;color:var(--blue)}
+.tt-station-button span{font-size:calc(9.5px * var(--font-scale));color:var(--muted);font-weight:800}
+.tt-station-button strong{font-size:calc(18px * var(--font-scale));color:var(--ink)}
+.tt-station-button b{font-size:calc(10.5px * var(--font-scale));color:var(--blue)}
 
 .tt-head{
   position:sticky;
@@ -599,11 +607,11 @@ body:has(#stationGate:not([hidden])) .app-main{
   min-height:56px;
   border-top:2px solid #15537a;
   border-bottom:2px solid #15537a;
-  font-size:9px;
+  font-size:calc(9px * var(--font-scale));
 }
-.tt-head>span{display:grid;place-items:center;height:100%;padding:7px 4px;font-size:10px;line-height:1.15}
-.tt-head>span:nth-child(2){background:#15537a;font-size:20px;font-weight:900}
-.tt-head b{font-size:10px}
+.tt-head>span{display:grid;place-items:center;height:100%;padding:7px 4px;font-size:calc(10px * var(--font-scale));line-height:1.15}
+.tt-head>span:nth-child(2){background:#15537a;font-size:calc(20px * var(--font-scale));font-weight:900}
+.tt-head b{font-size:calc(10px * var(--font-scale))}
 
 .tt-rows{
   max-height:calc(100dvh - var(--head-h) - var(--nav-h) - 210px) !important;
@@ -613,7 +621,7 @@ body:has(#stationGate:not([hidden])) .app-main{
 .hour-row{
   display:grid;
   grid-template-columns:1fr 64px 1fr;
-  min-height:55px;
+  min-height:58px;
   border-bottom:1px dashed #cfc3b0;
 }
 .hour-row:nth-child(even){background:rgba(235, 244, 248, .65)}
@@ -623,7 +631,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   place-items:center;
   background:var(--blue);
   color:#fffdf8;
-  font-size:23px;
+  font-size:calc(23px * var(--font-scale));
   font-weight:900;
   border-left:1px solid #15537a;
   border-right:1px solid #15537a;
@@ -638,12 +646,12 @@ body:has(#stationGate:not([hidden])) .app-main{
 }
 .minute-side.up{justify-content:flex-end;text-align:right}
 .minute-side.down{justify-content:flex-start;text-align:left}
-.minute-entry{display:inline-flex;flex-direction:column;align-items:center;min-width:28px}
-.minute-entry strong{font-size:20px;line-height:1;color:var(--ink);font-weight:900}
+.minute-entry{display:inline-flex;flex-direction:column;align-items:center;min-width:30px}
+.minute-entry strong{font-size:calc(20px * var(--font-scale));line-height:1;color:var(--ink);font-weight:900}
 .minute-entry small{
-  max-width:68px;
+  max-width:72px;
   margin-top:2px;
-  font-size:7.5px;
+  font-size:calc(7.5px * var(--font-scale));
   line-height:1.05;
   color:var(--muted);
   white-space:nowrap;
@@ -652,10 +660,10 @@ body:has(#stationGate:not([hidden])) .app-main{
 }
 .minute-side.up .minute-entry small{text-align:right}
 .minute-side.down .minute-entry small{text-align:left}
-.no-train{color:#b8ad9e;font-size:14px}
-.tt-empty{padding:20px;text-align:center;color:var(--muted)}
+.no-train{color:#b8ad9e;font-size:calc(14px * var(--font-scale))}
+.tt-empty{padding:20px;text-align:center;color:var(--muted);font-size:calc(13px * var(--font-scale))}
 .tt-source{
-  font-size:9.5px;
+  font-size:calc(9.5px * var(--font-scale));
   line-height:1.5;
   color:var(--muted);
   background:rgba(255,253,248,.9);
@@ -677,9 +685,9 @@ body:has(#stationGate:not([hidden])) .app-main{
   border-radius:18px;
   box-shadow:0 3px 0 rgba(47,42,36,.1);
 }
-.spot-icon{font-size:24px}
-.spot-title{margin:0 0 2px;font-size:calc(14px*var(--font-scale))}
-.spot-desc{margin:0;font-size:calc(11px*var(--font-scale));color:var(--muted)}
+.spot-icon{font-size:calc(24px * var(--font-scale))}
+.spot-title{margin:0 0 2px;font-size:calc(14px * var(--font-scale))}
+.spot-desc{margin:0;font-size:calc(11px * var(--font-scale));color:var(--muted)}
 
 /* 下部ナビゲーションバー＆フローティング駅選択ボタン */
 .bottom-nav{
@@ -707,7 +715,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   align-items:center;
   justify-content:center;
   gap:2px;
-  font-size:calc(11px*var(--font-scale));
+  font-size:calc(11px * var(--font-scale));
   font-weight:800;
   color:#7a7064;
   cursor:pointer;
@@ -729,7 +737,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   align-items:center;
   gap:6px;
   font-weight:900;
-  font-size:calc(12px*var(--font-scale));
+  font-size:calc(12px * var(--font-scale));
   box-shadow:0 3px 0 #1f1b16;
   cursor:pointer;
 }
@@ -776,14 +784,14 @@ body:has(#stationGate:not([hidden])) .app-main{
   padding-bottom:8px;
   margin-bottom:10px;
 }
-.sheet-head h2{margin:2px 0 0;font-size:calc(18px*var(--font-scale))}
+.sheet-head h2{margin:2px 0 0;font-size:calc(18px * var(--font-scale))}
 .sheet-close{
   border:1.5px solid #cbbda8;
   background:#f3ece0;
   width:34px;
   height:34px;
   border-radius:50%;
-  font-size:18px;
+  font-size:calc(18px * var(--font-scale));
   font-weight:900;
   cursor:pointer;
 }
@@ -806,14 +814,14 @@ body:has(#stationGate:not([hidden])) .app-main{
 }
 .station-modal.open{transform:translate(-50%,0)}
 .station-modal-head{display:flex;justify-content:space-between;align-items:center;padding:3px 4px 9px}
-.station-modal-head strong{font-size:17px}
+.station-modal-head strong{font-size:calc(17px * var(--font-scale))}
 .station-modal-head button{
   width:38px;
   height:38px;
   border:1.5px solid #cbbda8;
   border-radius:50%;
   background:var(--paper);
-  font-size:22px;
+  font-size:calc(22px * var(--font-scale));
   cursor:pointer;
 }
 .modal-grid{margin-top:2px}
@@ -826,23 +834,23 @@ body:has(#stationGate:not([hidden])) .app-main{
   display:inline-block;
   background:var(--blue-soft);
   color:var(--blue);
-  font-size:10px;
+  font-size:calc(10px * var(--font-scale));
   font-weight:900;
   padding:3px 9px;
   border-radius:999px;
   margin-bottom:4px;
 }
-.station-spot-box h3{margin:2px 0 6px;font-size:16px}
-.station-spot-box p{margin:0;font-size:12px;line-height:1.55;color:#52493f}
+.station-spot-box h3{margin:2px 0 6px;font-size:calc(16px * var(--font-scale))}
+.station-spot-box p{margin:0;font-size:calc(12px * var(--font-scale));line-height:1.55;color:#52493f}
 .station-action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.station-action-btn{border:0;border-radius:13px;padding:10px 8px;font-weight:900;font-size:12px;cursor:pointer}
+.station-action-btn{border:0;border-radius:13px;padding:10px 8px;font-weight:900;font-size:calc(12px * var(--font-scale));cursor:pointer}
 .station-action-btn.primary{background:var(--blue);color:#fffdf8;box-shadow:0 2px 0 #15537a}
 .station-action-btn.secondary{background:var(--blue-soft);color:var(--blue);border:1px solid #bfd7e6}
 
 .train-detail-summary{display:grid;gap:6px;background:#f7f1e6;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
-.train-detail-summary div{display:flex;justify-content:space-between;font-size:12px}
+.train-detail-summary div{display:flex;justify-content:space-between;font-size:calc(12px * var(--font-scale))}
 .train-detail-summary span{color:var(--muted)}
-.sheet-subtitle{font-size:13px;margin:8px 0}
+.sheet-subtitle{font-size:calc(13px * var(--font-scale));margin:8px 0}
 .remaining-schedule{display:grid;gap:6px}
 .schedule-row{
   display:grid;
@@ -852,12 +860,12 @@ body:has(#stationGate:not([hidden])) .app-main{
   padding:7px 9px;
   background:#faf5ec;
   border-radius:10px;
-  font-size:12px;
+  font-size:calc(12px * var(--font-scale));
 }
 .schedule-dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
-.schedule-row small{display:block;font-size:10px;color:var(--muted)}
-.inference-note{margin-top:10px;padding:9px;border-radius:12px;background:#fff4dc;border:1px dashed #e2bd6b;font-size:11px;color:#6c5218}
-.source-note{font-size:10px;color:var(--muted);margin:8px 0 0}
+.schedule-row small{display:block;font-size:calc(10px * var(--font-scale));color:var(--muted)}
+.inference-note{margin-top:10px;padding:9px;border-radius:12px;background:#fff4dc;border:1px dashed #e2bd6b;font-size:calc(11px * var(--font-scale));color:#6c5218}
+.source-note{font-size:calc(10px * var(--font-scale));color:var(--muted);margin:8px 0 0}
 
 /* =========================================
    駅周辺情報タブ（旅のガイドブック風）
@@ -1062,7 +1070,7 @@ body:has(#stationGate:not([hidden])) .app-main{
   border-radius:50%;
   background:rgba(47, 42, 36, 0.55);
   color:#fffdf8;
-  font-size:18px;
+  font-size:calc(18px * var(--font-scale));
   font-weight:900;
   line-height:1;
   display:grid;
