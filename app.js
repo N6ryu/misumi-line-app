@@ -38,7 +38,7 @@ const STATION_AREA_GUIDES = {
     stationPhotoCaption: "三角駅 駅舎",
     stationTag: "終着駅・海辺の駅",
     stationDesc: "海に面した三角線の終着駅。南蛮風の駅舎や「海のピラミッド」が目の前に広がります。",
-    stationMeta: "トイレ：ありませーん / 観光案内所：駅隣接 / バス・フェリー連絡",
+    stationMeta: "トイレ：あるかも？ / 観光案内所：駅隣接 / バス・フェリー連絡",
     spots: [
       {
         category: "世界遺産・歴史",
