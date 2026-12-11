@@ -5,6 +5,7 @@ let simpleMapState={
   centerLat:32.700,
   centerLng:130.585,
   dragging:false,
+  moved:false,
   startX:0,
   startY:0,
   startCenterPx:null
@@ -37,7 +38,7 @@ const STATION_AREA_GUIDES = {
     stationPhotoCaption: "三角駅 駅舎",
     stationTag: "終着駅・海辺の駅",
     stationDesc: "海に面した三角線の終着駅。南蛮風の駅舎や「海のピラミッド」が目の前に広がります。",
-    stationMeta: "トイレ：あるかも / 観光案内所：駅隣接 / バス・フェリー連絡",
+    stationMeta: "トイレ：あり / 観光案内所：駅隣接 / バス・フェリー連絡",
     spots: [
       {
         category: "世界遺産・歴史",
@@ -379,7 +380,6 @@ function setView(i, slideDirection = null) {
   if (nextIndex === currentView && gate && gate.hidden) return;
   if (isViewAnimating) return;
 
-  // スライド指定がない場合（下部ナビタップ時）は即時切替
   if (!slideDirection || !views[currentView] || !views[nextIndex]) {
     applyViewContent(nextIndex);
     return;
@@ -389,11 +389,9 @@ function setView(i, slideDirection = null) {
   const prevView = views[currentView];
   const nextView = views[nextIndex];
 
-  // 退場方向・入場初期位置のセット
   const exitClass = slideDirection === "left" ? "swipe-exit-left" : "swipe-exit-right";
   const enterStartClass = slideDirection === "left" ? "swipe-enter-right" : "swipe-enter-left";
 
-  // 次画面のコンテンツを先に準備して画面外に配置
   currentView = nextIndex;
   navButtons.forEach((b, n) => b.classList.toggle("active", n === currentView));
   updateDynamicBg(currentView);
@@ -417,7 +415,6 @@ function setView(i, slideDirection = null) {
   nextView.classList.add("active", "is-sliding", enterStartClass);
   prevView.classList.add("is-sliding");
 
-  // 強制リフローして初期位置を確定させてからスライド開始
   void nextView.offsetWidth;
 
   requestAnimationFrame(() => {
@@ -759,6 +756,7 @@ function renderRouteAndMarkers(){
     const p=mapScreenPoint(s.lat,s.lng);
     const isSelected = s.name === selectedStation;
     return `<g class="map-station-group ${isSelected ? "selected" : ""}" data-station-map="${s.name}">
+      <circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"></circle>
       <circle cx="${p.x}" cy="${p.y}" r="${isSelected ? 12 : 9}" class="map-station-icon-ring"></circle>
       <circle cx="${p.x}" cy="${p.y}" r="${isSelected ? 5.5 : 4.5}" class="map-station-icon-core"></circle>
       <text x="${p.x + (isSelected ? 14 : 11)}" y="${p.y - 7}" class="map-station-label">${s.name}</text>
@@ -766,13 +764,6 @@ function renderRouteAndMarkers(){
   }).join("");
 
   svg.innerHTML = defs + routeLineSvg + stationSvg;
-
-  svg.querySelectorAll("[data-station-map]").forEach(g => {
-    g.addEventListener("click", e => {
-      e.stopPropagation();
-      openStationInfo(g.dataset.stationMap);
-    });
-  });
 
   markers.innerHTML=loadedTrains.map(t=>{
     const p=mapScreenPoint(t.latitude,t.longitude);
@@ -841,25 +832,43 @@ function setupSimpleMapInteraction(){
   }, { passive: true });
 
   map.addEventListener("pointerdown",e=>{
-    if (isPinching || e.target.closest(".map-controls, button, .map-station-group")) return;
+    if (isPinching || e.target.closest(".map-controls, .simple-train-marker")) return;
     simpleMapState.dragging=true;
+    simpleMapState.moved=false;
     simpleMapState.startX=e.clientX; simpleMapState.startY=e.clientY;
     simpleMapState.startCenterPx={
       x:lonToWorldX(simpleMapState.centerLng,simpleMapState.zoom),
       y:latToWorldY(simpleMapState.centerLat,simpleMapState.zoom)
     };
-    map.setPointerCapture(e.pointerId);
   });
   map.addEventListener("pointermove",e=>{
     if(!simpleMapState.dragging || isPinching)return;
     const dx=e.clientX-simpleMapState.startX, dy=e.clientY-simpleMapState.startY;
+    if (Math.hypot(dx, dy) > 8) {
+      simpleMapState.moved = true;
+    }
+    if (!simpleMapState.moved) return;
     const cx=simpleMapState.startCenterPx.x-dx, cy=simpleMapState.startCenterPx.y-dy;
     simpleMapState.centerLng=worldXToLon(cx,simpleMapState.zoom);
     simpleMapState.centerLat=worldYToLat(cy,simpleMapState.zoom);
     renderSimpleMap();
   });
-  map.addEventListener("pointerup",()=>simpleMapState.dragging=false);
-  map.addEventListener("pointercancel",()=>simpleMapState.dragging=false);
+  map.addEventListener("pointerup",e=>{
+    const wasMoved = simpleMapState.moved;
+    simpleMapState.dragging=false;
+    simpleMapState.moved=false;
+
+    if (!wasMoved) {
+      const stationGroup = e.target.closest("[data-station-map]");
+      if (stationGroup) {
+        openStationInfo(stationGroup.dataset.stationMap);
+      }
+    }
+  });
+  map.addEventListener("pointercancel",()=>{
+    simpleMapState.dragging=false;
+    simpleMapState.moved=false;
+  });
   map.addEventListener("wheel",e=>{ e.preventDefault(); zoomSimpleMap(e.deltaY<0?1:-1); },{passive:false});
 
   document.getElementById("mapZoomIn")?.addEventListener("click",e=>{ e.stopPropagation(); zoomSimpleMap(1); });
