@@ -47,7 +47,7 @@ const STATION_AREA_GUIDES = {
         desc: "明治期の石積み埠頭や水路、洋館が当時の姿のまま残る世界文化遺産構成資産。",
         photos: [
           "./assets/spot-misumi-1.jpg",
-          "./assets/spot-misumi-1b.jpg"
+          "./assets/student-load.webp"
         ]
       },
       {
