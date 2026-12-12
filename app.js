@@ -46,7 +46,7 @@ const STATION_AREA_GUIDES = {
         distance: "駅からバス約7分・徒歩約25分",
         desc: "明治期の石積み埠頭や水路、洋館が当時の姿のまま残る世界文化遺産構成資産。",
         photos: [
-          "./assets/student-load.webp"
+          "./assets/student-load.png"
         ]
       },
       {
