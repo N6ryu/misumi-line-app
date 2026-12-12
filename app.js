@@ -40,15 +40,7 @@ const STATION_AREA_GUIDES = {
     stationDesc: "海に面した三角線の終着駅。南蛮風の駅舎や「海のピラミッド」が目の前に広がります。",
     stationMeta: "トイレ：あり / 観光案内所：駅隣接 / バス・フェリー連絡",
     spots: [
-      {
-        category: "世界遺産・歴史",
-        name: "三角西港",
-        distance: "駅からバス約7分・徒歩約25分",
-        desc: "明治期の石積み埠頭や水路、洋館が当時の姿のまま残る世界文化遺産構成資産。",
-        photos: [
-          "./assets/student-load.png"
-        ]
-      },
+
       {
         category: "展望・ランドマーク",
         name: "海のピラミッド（三角港フェリーターミナル）",
@@ -94,8 +86,8 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約10分",
         desc: "春は桜、初夏は新緑やあじさいが楽しめるダム湖周辺の自然スポット。",
         photos: [
-          "./assets/ishiuchidamu1.jpg",
-          "./assets/ishiuchidamu2.jpg"
+          "./assets/ishiuchidamu1.JPG",
+          "./assets/ishiuchidamu2.JPG"
         ]
       }
     ]
@@ -133,8 +125,7 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約20分・車約4分",
         desc: "潮の満ち引きで海の中に電柱と道が現れる、有明海を代表する人気絶景スポット。",
         photos: [
-          "./assets/spot-oda-1.jpg",
-          "./assets/spot-oda-1b.jpg"
+         
         ]
       },
       {
@@ -169,7 +160,7 @@ const STATION_AREA_GUIDES = {
   },
   "住吉": {
     stationName: "住吉駅",
-    stationPhoto: "./assets/station-sumiyoshi.jpg",
+    stationPhoto: "./assets/sumiyoshistation.jpg",
     stationPhotoCaption: "住吉駅 駅舎",
     stationTag: "あじさいと海の駅",
     stationDesc: "初夏には沿線にあじさいが咲き、観光列車「A列車で行こう」も通過する海辺の駅。",
@@ -188,7 +179,7 @@ const STATION_AREA_GUIDES = {
   },
   "緑川": {
     stationName: "緑川駅",
-    stationPhoto: "./assets/midorikawa_ekikan.jpg",
+    stationPhoto: "./assets/midorikawa_ekikan.jpeg",
     stationPhotoCaption: "緑川駅 駅舎",
     stationTag: "田園と川の駅",
     stationDesc: "一級河川・緑川の南側に位置する、のどかな田園風景の中の駅です。",
@@ -207,7 +198,7 @@ const STATION_AREA_GUIDES = {
   },
   "宇土": {
     stationName: "宇土駅",
-    stationPhoto: "./assets/uto-station.jpg",
+    stationPhoto: "./assets/uto-station.JPG",
     stationPhotoCaption: "宇土駅 駅舎",
     stationTag: "鹿児島本線との分岐駅",
     stationDesc: "JR鹿児島本線と三角線が分岐する乗換駅。駅周辺には商業施設も充実しています。",
@@ -219,7 +210,7 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約25分・車約6分",
         desc: "小西行長が築いた城跡。高台から宇土市街や有明海方面を見渡せます。",
         photos: [
-          "./assets/utomochi.JPG"
+          "./assets/"
         ]
       }
     ]
