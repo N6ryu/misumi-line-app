@@ -55,8 +55,8 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約2分",
         desc: "巻貝のような独特な外観の展望施設。頂上からは天草の島々と三角ノ瀬戸を一望できます。",
         photos: [
-          "./assets/misumitower_naibu.png",
-          "./assets/misumitower.png"
+          "./assets/misumitower_naibu.jpg",
+          "./assets/misumitower.jpg"
         ]
       }
     ]
