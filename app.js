@@ -42,35 +42,50 @@ const STATION_AREA_GUIDES = {
     spots: [
 
       {
-        category: "展望・ランドマーク",
+        category: "📍展望スポット",
         name: "海のピラミッド（三角港フェリーターミナル）",
         distance: "駅から徒歩約2分",
-        desc: "巻貝のような独特な外観の展望施設。頂上からは天草の島々と三角ノ瀬戸を一望できます。",
+        desc: "三角と言えば海のピラミッドとして有名な三角港フェリーターミナル。屋上から三角の町を一望出来るほか、建物内には誰でも弾けるピアノがあります。",
         photos: [
           "./assets/misumitower_naibu.jpg",
-          "./assets/misumitower.jpg"
+          "./assets/misumitower.jpg",
+          "./assets/misumitower_keshiki.jpg"
+        ],
+        category: "☕カフェ",
+        name: "天城鐡道",
+        distance: "駅から徒歩約3分(月・火 定休日)",
+        desc: "お店に入ると鉄道ジオラマが広がるカフェ。店員さんこだわりのジオラマは長い月日をかけ作られているだけあり、見ていて飽きません。レンタルレイアウトも予約できるのでぜひ三角に来た際は訪れてみてください。",
+        photos: [
+          "./assets/tenjotetsudo_gaikan.jpg",
+          "./assets/tenjotetsudo_3.HEIC",
+          "./assets/tenjotetsudo_1.jpg",
+          "./assets/tenjotetsudo_4.jpg",
+        ],
+        category: "🛍ショッピング",
+        name: "サンサンうきっ子みすみ",
+        distance: "駅から徒歩約3分",
+        desc: "三角ならではの近くの海でとれたての新鮮な海鮮も多く並ぶ物産館です。地元の方が作られるお惣菜やパンなどもあるので立ち寄ってみてはいかがでしょうか。",
+        photos: [
+          "./assets/sansanukikkomisumi_soto.jpg",
+          "./assets/sansanukikkomisumi_gaikan.jpg",
+          "./assets/sansanukikkomisumi_tennnai_1.jpg",
+          "./assets/sansanukikkomisumi_tennnai_2.jpg"
+        ],
+        category: "📖有形文化財",
+        name: "旧三角簡易裁判所",
+        distance: "駅から車で約5分",
+        desc: "現在の地では大正9年から平成4年まで使われていた裁判所。平成19年に有形文化財になってからは観光スポットの1つして活用されています。",
         ]
       }
     ]
   },
   "波多浦": {
     stationName: "波多浦駅",
-    stationPhoto: "./assets/station-hataura.jpg",
+    stationPhoto: "./assets/hatauraekikan.jpg",
     stationPhotoCaption: "波多浦駅 駅舎",
     stationTag: "海辺の無人駅",
     stationDesc: "穏やかな内海とみかん畑に囲まれた静かな無人駅です。",
     stationMeta: "無人駅 / 駐輪場あり",
-    spots: [
-      {
-        category: "散策・風景",
-        name: "波多浦海岸",
-        distance: "駅から徒歩約5分",
-        desc: "波静かな内海沿いの散策路。夕暮れ時には美しい海景色が広がります。",
-        photos: [
-          "./assets/spot-hataura-1.jpg"
-        ]
-      }
-    ]
   },
   "石打ダム": {
     stationName: "石打ダム駅",
@@ -82,9 +97,9 @@ const STATION_AREA_GUIDES = {
     spots: [
       {
         category: "公園・自然",
-        name: "石打ダム・親水公園",
+        name: "石打ダム",
         distance: "駅から徒歩約10分",
-        desc: "春は桜、初夏は新緑やあじさいが楽しめるダム湖周辺の自然スポット。",
+        desc: "三角町の生活用水を支える石打ダム。ダムの中央部には鉄琴が設置され、ベンチや三角の街に関するパネルもあります。資料館ではダムカードがゲットできるのでぜひ資料館にも訪れてください(資料館は土日祝のみ営業※予約で平日も可能に)",
         photos: [
           "./assets/ishiuchidamu1.JPG",
           "./assets/ishiuchidamu2.JPG"
@@ -99,17 +114,6 @@ const STATION_AREA_GUIDES = {
     stationTag: "海岸沿いの秘境駅風",
     stationDesc: "トンネルと海の間にある小さな駅。ホームから海を間近に望めます。",
     stationMeta: "無人駅",
-    spots: [
-      {
-        category: "海・海水浴",
-        name: "赤瀬海水浴場",
-        distance: "駅から徒歩約8分",
-        desc: "遠浅で穏やかな海岸。夏場は家族連れの海水浴や磯遊びで賑わいます。",
-        photos: [
-          "./assets/spot-akase-1.jpg"
-        ]
-      }
-    ]
   },
   "網田": {
     stationName: "網田駅",
@@ -120,21 +124,12 @@ const STATION_AREA_GUIDES = {
     stationMeta: "登録有形文化財 / 土日祝カフェ営業",
     spots: [
       {
-        category: "絶景・海床路",
-        name: "長部田海床路（ながべたかいしょうろ）",
-        distance: "駅から徒歩約20分・車約4分",
-        desc: "潮の満ち引きで海の中に電柱と道が現れる、有明海を代表する人気絶景スポット。",
+        category: "⛩神社",
+        name: "大榮稲荷神社（だいえいいなりじんじゃ）",
+        distance: "駅から徒歩約20分・車約5分",
+        desc: "丘の上にずらりと並ぶ、真っ赤な鳥居。神社の鳥居越しに、日本渚百選のひとつ「御輿来海岸」を一望できることから、写真愛好家にも人気のスポットとなっています",
         photos: [
-         
-        ]
-      },
-      {
-        category: "駅舎グルメ",
-        name: "網田レトロ館（駅舎カフェ）",
-        distance: "駅構内",
-        desc: "歴史ある木造駅舎内で地元特産のネーブルオレンジを使ったスイーツや軽食が楽しめます。",
-        photos: [
-          "./assets/spot-oda-2.jpg"
+         "./assets/ishiuchidamu1.JPG",
         ]
       }
     ]
@@ -148,7 +143,7 @@ const STATION_AREA_GUIDES = {
     stationMeta: "無人駅",
     spots: [
       {
-        category: "海景色・夕日",
+        category: "スポット",
         name: "長浜海岸（国道57号沿い）",
         distance: "駅から徒歩約3分",
         desc: "晴れた日には海越しに長崎県の雲仙岳がくっきりと見えるビューポイント。",
@@ -167,12 +162,26 @@ const STATION_AREA_GUIDES = {
     stationMeta: "無人駅 / 駐輪場あり",
     spots: [
       {
-        category: "神社・絶景",
-        name: "住吉自然公園（住吉神社）",
-        distance: "駅から徒歩約15分",
-        desc: "有明海に突き出た岬にある公園。6月には約2,000株のあじさいが咲き誇ります。",
+        category: "観光スポット",
+        name: "長部田海床路",
+        distance: "駅から徒歩約23分",
+        desc: "海の中へひたすらつづく道と、沿うように連なる電柱の組み合わせが「インスタ映え」で一躍有名になったスポット。",
         photos: [
-          "./assets/spot-sumiyoshi-1.jpg"
+          "./assets/nagabetakaishoro.jpg"
+        ],
+        category: "観光スポット",
+        name: "ジンベエ像",
+        distance: "駅から徒歩約23分",
+        desc: "住吉海岸公園内にあり長部田海床路との２ショットを撮ることもできます。",
+        photos: [
+          "./assets/jinbe.jpg"
+        ],
+        category: "🛍ショッピング",
+        name: "住吉海苔本舗",
+        distance: "駅から徒歩約23分",
+        desc: "有明海産一番海苔を使用した、おいしさと品質にこだわった海苔製造加工の会社です。海苔やふりかけ、海産加工食品が販売されています。",
+        photos: [
+          "./assets/jinbe.jpg"
         ]
       }
     ]
@@ -184,17 +193,6 @@ const STATION_AREA_GUIDES = {
     stationTag: "田園と川の駅",
     stationDesc: "一級河川・緑川の南側に位置する、のどかな田園風景の中の駅です。",
     stationMeta: "無人駅 / 駐輪場あり",
-    spots: [
-      {
-        category: "河川・散策",
-        name: "緑川河川敷",
-        distance: "駅から徒歩約8分",
-        desc: "広々とした河川敷でウォーキングやバードウォッチングが楽しめます。",
-        photos: [
-          "./assets/spot-midorikawa-1.jpg"
-        ]
-      }
-    ]
   },
   "宇土": {
     stationName: "宇土駅",
@@ -214,7 +212,86 @@ const STATION_AREA_GUIDES = {
         ]
       }
     ]
-  }
+  },
+   "富合": {
+    stationName: "富合駅",
+    stationPhoto: "./assets/tomiaistation.jpg",
+    stationPhotoCaption: "富合駅 駅舎",
+    stationTag: "九州新幹線全線開業と同時開業した駅",
+    stationDesc: "近くには九州新幹線の車両基地がある駅で、ここから三角線への乗り換えも可能です。",
+    stationMeta: "無人駅 / 駐輪場あり",
+    spots: [
+      {
+        category: "鉄道スポット",
+        name: "熊本総合車両基地",
+        distance: "駅から徒歩約20分",
+        desc: "九州新幹線を走る新幹線の検査や車庫となっている施設で、タイミングによっては沢山の新幹線を見ることができます",
+        photos: [
+          "./assets/sharyokichi.jpeg"
+        ]
+      }
+    ]
+  },
+   "川尻": {
+    stationName: "川尻駅",
+    stationPhoto: "./assets/kawashiri_station.png",
+    stationPhotoCaption: "川尻駅 駅舎",
+    stationTag: "伝統の和菓子や刃物、お酒の町に降り立つ駅",
+    stationDesc: "伝統の和菓子や刃物、お酒の町が集まる街で近くの酒蔵では不定期でお酒のイベントが行われています。",
+    stationMeta: "無人駅 / 駐輪場・駐車場あり",
+    spots: [
+      {
+        category: "観光スポット",
+        name: "くまもと工芸会館",
+        distance: "駅から徒歩約6分",
+        desc: "川尻の伝統工芸品のほか、熊本の伝統工芸品も見ることができます。",
+        photos: [
+          "./assets/kumamotokougeikaikan.png"
+        ],
+        category: "和菓子",
+        name: "天明堂",
+        distance: "駅から徒歩約5分",
+        desc: "名物の天明饅頭から全国菓子大博覧会で農林水産大臣賞を受賞したショコラカスターニャ、さらにケーキなどの洋菓子もそろう、伝統的な和菓子屋さん。",
+        photos: [
+          "./assets/tenmeido.png",
+          "./assets/tenmeido_in.png"
+        ],
+        category: "和菓子",
+        name: "お菓子のいしはら",
+        distance: "駅から徒歩約7分",
+        desc: "上生菓子をはじめ“桜餅”のような季節商品、“ようかん”や“もなか”などの銘菓が20種類以上並び、創業当時からあったという“カステラ”も人気です。",
+        photos: [
+          "./assets/ishihara.png"
+        ],
+         category: "和菓子",
+        name: "菓匠 たてやま",
+        distance: "駅から徒歩約10分",
+        desc: "和菓子を使った工芸菓子が有名で実際に本物の和菓子で作られたキャラクターなどが店内にも飾られています。",
+        photos: [
+          "./assets/tateyama.png",
+          "./assets/tateyama_in.png"
+        ]
+      }
+    ]
+  },
+   "西熊本": {
+    stationName: "西熊本駅",
+    stationPhoto: "./assets/nishikumamoto_station.png",
+    stationPhotoCaption: "西熊本駅 駅舎",
+    stationTag: "市民の声が集まりできた駅",
+    stationDesc: "近くにはショッピング施設も宿泊施設も揃い、快適にアクセスできる場所となっています。",
+    stationMeta: "無人駅 / 駐輪場あり",
+  },
+   "熊本": {
+    stationName: "熊本駅",
+    stationPhoto: "./assets/kumamotostation.jpg",
+    stationPhotoCaption: "熊本駅 駅舎",
+    stationTag: "熊本の玄関駅",
+    stationDesc: "新幹線と在来線の乗り換えが可能な駅で隣接する建物にアミュプラザ熊本がある。",
+    stationMeta: "駐車場・駐輪場あり",
+    spots: [
+      {
+  },
 };
 
 function updateMenuSpotCards() {
