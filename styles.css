@@ -544,7 +544,14 @@ body:has(#stationGate:not([hidden])) .app-main{
 .map-station-icon-core{fill:#1e6b9c}
 .map-station-group.selected .map-station-icon-ring{fill:#ffe184;stroke:#d97724;stroke-width:3.5}
 .map-station-label{font-size:calc(12px * var(--font-scale));font-weight:900;fill:#2f2a24;paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px}
-.map-controls{position:absolute;right:10px;bottom:10px;display:grid;gap:6px;z-index:5}
+.map-controls{
+  position:fixed;
+  right:max(24px, calc((100vw - var(--app-max-w)) / 2 + 24px));
+  bottom:calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 84px);
+  display:grid;
+  gap:6px;
+  z-index:5;
+}
 .map-controls button{
   border:1.5px solid #cbbda8;
   background:var(--paper);
@@ -591,8 +598,8 @@ body:has(#stationGate:not([hidden])) .app-main{
   box-shadow:0 1px 2px rgba(47,42,36,.16);
 }
 .simple-train-marker img{
-  width:44px;
-  height:44px;
+  width:31px;
+  height:31px;
   object-fit:contain;
   display:block;
   filter:drop-shadow(0 2px 3px rgba(47,42,36,.28));
