@@ -1132,3 +1132,19 @@ body:has(#stationGate:not([hidden])) .app-main{
 }
 .slider-arrow.prev{left:8px}
 .slider-arrow.next{right:8px}
+
+/* 路線図の列車位置：地図と同じ駅間進行率を使用（列車アイコン48pxは維持） */
+.dual-route .route-node > .side{
+  position:relative;
+  align-self:stretch;
+  min-width:0;
+}
+.dual-route .route-train-position{
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:100%;
+  z-index:3;
+}

@@ -398,6 +398,7 @@ function setPositionDisplayMode(mode) {
     if (dualRoute) dualRoute.hidden = false;
     if (routeColumnsHead) routeColumnsHead.style.display = "grid";
     if (mapContainer) mapContainer.hidden = true;
+    requestAnimationFrame(layoutRouteTrainPositions);
     if (selectedStation) setTimeout(() => scrollToSelectedStation(false), 80);
   } else {
     toggleMapBtn?.classList.add("active");
@@ -650,26 +651,63 @@ function trainChip(t){
   </button>`;
 }
 
+// 地図と共通の線路投影位置を使用。小数部分は駅間の進行率。
+function routeListPosition(t){
+  const p=t.currentStation===t.nextStation
+    ? stations.findIndex(s=>s.name===t.currentStation)
+    : t.positionIndex;
+  return Number.isFinite(p)&&p>=0&&p<=stations.length-1 ? p : null;
+}
+
 function renderDualRoute(){
   const e=document.getElementById("dualRoute");
   if (!e || typeof stations === "undefined") return;
+  const entries=loadedTrains.map(t=>({t,p:routeListPosition(t)}))
+    .filter(x=>x.p!==null);
   let h="";
   stations.forEach((s,i)=>{
-    const at=loadedTrains.filter(t=>{
-      if(t.currentStation===t.nextStation)return t.currentStation===s.name;
-      return t.positionIndex>=i&&t.positionIndex<i+1;
-    });
-    const left=at.filter(t=>routeSide(t)==="up");
-    const right=at.filter(t=>routeSide(t)==="down");
+    const at=entries.filter(x=>Math.floor(x.p)===i);
+    const left=at.filter(x=>routeSide(x.t)==="up");
+    const right=at.filter(x=>routeSide(x.t)==="down");
+    const chip=({t,p})=>`<div class="route-train-position" data-route-position="${p}">${trainChip(t)}</div>`;
     h+=`<div class="route-node ${s.name===selectedStation?"selected":""}" data-station="${s.name}">
-      <div class="side left">${left.map(trainChip).join("")}</div>
+      <div class="side left">${left.map(chip).join("")}</div>
       <button class="center-station" data-station-button="${s.name}"><i></i><strong>${s.name}</strong></button>
-      <div class="side right">${right.map(trainChip).join("")}</div>
+      <div class="side right">${right.map(chip).join("")}</div>
     </div>`;
   });
   e.innerHTML=h;
   e.querySelectorAll("[data-train]").forEach(b=>b.addEventListener("click",()=>openTrainDetail(b.dataset.train)));
   e.querySelectorAll("[data-station-button]").forEach(b=>b.addEventListener("click",()=>openStationInfo(b.dataset.stationButton)));
+  layoutRouteTrainPositions();
+}
+
+// 実際に描画された駅マークの中心間を補間する。
+// 駅選択によるマークの拡大・文字サイズ・端末幅の違いにも追従する。
+function layoutRouteTrainPositions(){
+  const e=document.getElementById("dualRoute");
+  if(!e || !e.clientWidth || !e.clientHeight) return;
+  const dots=[...e.querySelectorAll(".route-node .center-station i")];
+  const centers=dots.map(dot=>{const r=dot.getBoundingClientRect();return r.top+r.height/2;});
+  const items=[...e.querySelectorAll(".route-train-position")];
+  items.forEach(item=>{
+    const p=Number(item.dataset.routePosition), i=Math.floor(p), f=p-i;
+    if(!Number.isFinite(p)||i<0||i>=centers.length) return;
+    const y=centers[i]+((centers[i+1]??centers[i])-centers[i])*f;
+    const side=item.parentElement;
+    const img=item.querySelector(".train-gif");
+    // ボタン全体ではなく列車画像の中心を駅間位置に合わせる。
+    const ir=img?.getBoundingClientRect();
+    const wr=item.getBoundingClientRect();
+    const imageCenter=ir ? ir.top+ir.height/2-wr.top : wr.height/2;
+    item.style.top=`${y-side.getBoundingClientRect().top-imageCenter}px`;
+  });
+}
+
+// 非表示状態から路線図へ戻った時や端末サイズ変更時も位置を再計算。
+if(dualRoute && typeof ResizeObserver!=="undefined"){
+  const routeLayoutObserver=new ResizeObserver(layoutRouteTrainPositions);
+  routeLayoutObserver.observe(dualRoute);
 }
 
 function openSheet(title,body){
