@@ -136,7 +136,8 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約20分・車約5分",
         desc: "丘の上にずらりと並ぶ、真っ赤な鳥居。神社の鳥居越しに、日本渚百選のひとつ「御輿来海岸」を一望できることから、写真愛好家にも人気のスポットとなっています",
         photos: [
-          "./assets/ishiuchidamu1.webp"
+          "./assets/daieiinarijinnja.webp",
+          "./assets/daieiinarijinnjanai.webp"
         ]
       }
     ]
@@ -192,7 +193,7 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約23分",
         desc: "有明海産一番海苔を使用した、おいしさと品質にこだわった海苔製造加工の会社です。海苔やふりかけ、海産加工食品が販売されています。",
         photos: [
-          "./assets/jinbe.webp"
+          "./assets/sumiyoshinorihonpo.webp"
         ]
       }
     ]
