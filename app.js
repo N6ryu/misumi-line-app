@@ -124,7 +124,7 @@ const STATION_AREA_GUIDES = {
   },
   "網田": {
     stationName: "網田駅",
-    stationPhoto: "./assets/station-oda.jpg",
+    stationPhoto: "./assets/oodaeki.webp",
     stationPhotoCaption: "網田駅 駅舎",
     stationTag: "熊本県最古の木造駅舎",
     stationDesc: "明治32年（1899年）開業当時の姿を残すレトロな木造駅舎。週末は駅カフェも営業します。",
