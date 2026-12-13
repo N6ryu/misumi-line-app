@@ -107,8 +107,8 @@ const STATION_AREA_GUIDES = {
         distance: "駅から徒歩約10分",
         desc: "三角町の生活用水を支える石打ダム。ダムの中央部には鉄琴が設置され、ベンチや三角の街に関するパネルもあります。資料館ではダムカードがゲットできるのでぜひ資料館にも訪れてください(資料館は土日祝のみ営業※予約で平日も可能に)",
         photos: [
-          "./assets/ishiuchidamu1.webp",
-          "./assets/ishiuchidamu2.webp"
+          "./assets/ishiuchidamu2.webp",
+          "./assets/ishiuchidamu1.webp"
         ]
       }
     ]
