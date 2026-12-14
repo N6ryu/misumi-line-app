@@ -306,7 +306,7 @@ const STATION_AREA_GUIDES = {
     stationPhotoCaption: "熊本駅 駅舎",
     stationTag: "熊本の玄関駅",
     stationDesc: "新幹線と在来線の乗り換えが可能な駅で隣接する建物にアミュプラザ熊本がある。",
-    stationMeta: "駐車場・駐輪場あり",
+    stationMeta: "有人駅 / 駐車場・駐輪場あり",
     spots: []
   }
 };
