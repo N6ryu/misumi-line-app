@@ -306,7 +306,7 @@ const STATION_AREA_GUIDES = {
     stationPhotoCaption: "熊本駅 駅舎",
     stationTag: "熊本の玄関駅",
     stationDesc: "新幹線と在来線の乗り換えが可能な駅で隣接する建物にアミュプラザ熊本がある。",
-    stationMeta: "有人駅 / 駐車場・駐輪場あり",
+    stationMeta: "駐車場・駐輪場あり",
     spots: []
   }
 };
@@ -638,9 +638,7 @@ const routeSide=t=>(t.derivedDirection||t.rawDirection)==="上り"?"up":"down";
 
 function trainChip(t){
   const side=routeSide(t);
-  const icon = side === "up"
-    ? "./assets/student_train.webp?v=20261213"
-    : "./assets/red_train.webp?v=20261213";
+  const icon="./assets/student_train.webp?v=20261213";
   const isWaiting=t.operationalState==="出発待ち";
   const state=isWaiting?`出発待ち ${t.inferredDeparture||""}`.trim():"";
   const dirLabel=side==="up"?"↑：上り方面":"↓：下り方面";
@@ -901,9 +899,7 @@ function renderRouteAndMarkers(){
   markers.innerHTML=loadedTrains.map(t=>{
     const p=mapScreenPoint(t.latitude,t.longitude);
     const side=routeSide(t);
-  const icon = side === "up"
-    ? "./assets/student_train.webp?v=20261213"
-    : "./assets/red_train.webp?v=20261213";
+    const icon="./assets/student_train.webp?v=20261213";
     const dirLabel = side === "up" ? "↑：上り方面" : "↓：下り方面";
     const dirTitle = side === "up" ? "上り（熊本方面）" : "下り（三角方面）";
     const label=t.operationalState==="出発待ち" ? `出発待ち ${t.inferredDeparture||""}`.trim() : "";
@@ -1360,6 +1356,6 @@ async function init() {
   setupContentSwipe();
   updateDynamicBg("gate");
 
-  setTimeout(hideSplashScreen, 1600);
+  setTimeout(hideSplashScreen, 1500);
 }
 init().catch(console.error);
