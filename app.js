@@ -652,8 +652,6 @@ function trainChip(t){
     ${state?`<span class="train-chip-copy"><strong>${state}</strong></span>`:""}
   </button>`;
 }
-}
-}
 
 // 地図と共通の線路投影位置を使用。小数部分は駅間の進行率。
 function routeListPosition(t){
