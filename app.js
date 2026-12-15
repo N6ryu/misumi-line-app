@@ -638,9 +638,7 @@ const routeSide=t=>(t.derivedDirection||t.rawDirection)==="上り"?"up":"down";
 
 function trainChip(t){
   const side=routeSide(t);
-  const icon = side === "up"
-    ? "./assets/student_train.webp?v=20261213"
-    : "./assets/red_train.webp?v=20261213";
+  const icon="./assets/student_train.webp?v=20261213";
   const isWaiting=t.operationalState==="出発待ち";
   const state=isWaiting?`出発待ち ${t.inferredDeparture||""}`.trim():"";
   const dirLabel=side==="up"?"↑：上り方面":"↓：下り方面";
@@ -651,6 +649,7 @@ function trainChip(t){
     </span>
     ${state?`<span class="train-chip-copy"><strong>${state}</strong></span>`:""}
   </button>`;
+}
 }
 
 // 地図と共通の線路投影位置を使用。小数部分は駅間の進行率。
@@ -898,12 +897,10 @@ function renderRouteAndMarkers(){
 
   svg.innerHTML = defs + routeLineSvg + stationSvg;
 
-markers.innerHTML=loadedTrains.map(t=>{
+  markers.innerHTML=loadedTrains.map(t=>{
     const p=mapScreenPoint(t.latitude,t.longitude);
     const side=routeSide(t);
-    const icon = side === "up"
-      ? "./assets/student_train.webp?v=20261213"
-      : "./assets/red_train.webp?v=20261213";
+    const icon="./assets/student_train.webp?v=20261213";
     const dirLabel = side === "up" ? "↑：上り方面" : "↓：下り方面";
     const dirTitle = side === "up" ? "上り（熊本方面）" : "下り（三角方面）";
     const label=t.operationalState==="出発待ち" ? `出発待ち ${t.inferredDeparture||""}`.trim() : "";
@@ -1328,8 +1325,6 @@ function hideSplashScreen() {
   const splash = document.getElementById("splashScreen");
   if (splash) {
     splash.classList.add("hide");
-    splash.style.opacity = "0";
-    splash.style.pointerEvents = "none";
     setTimeout(() => {
       splash.style.display = "none";
     }, 850);
@@ -1339,37 +1334,29 @@ function hideSplashScreen() {
 
 /* 初期化処理 */
 async function init() {
-  setTimeout(hideSplashScreen, 1500);
-  document.getElementById("splashScreen")?.addEventListener("click", hideSplashScreen);
-
-  if (!loadedTrains.length && typeof trains !== "undefined" && Array.isArray(trains)) {
-    loadedTrains = trains;
-  }
-
-  try {
-    renderStationGrid();
-    renderDualRoute();
-    renderTimetable();
-    renderStationAreaGuide();
-    updateMenuSpotCards();
-    setupSimpleMapInteraction();
-    setupContentSwipe();
-    updateDynamicBg("gate");
-  } catch (err) {
-    console.error("初期描画エラー:", err);
-  }
-
   if (typeof loadTrainData === "function") {
     try {
       const data = await loadTrainData();
       if (Array.isArray(data) && data.length > 0) {
         loadedTrains = data;
-        renderDualRoute();
-        if (positionDisplayMode === "map") renderSimpleMap();
       }
     } catch (err) {
       console.warn(err);
     }
   }
+  if (!loadedTrains.length && typeof mockTrains !== "undefined" && Array.isArray(mockTrains)) {
+    loadedTrains = mockTrains;
+  }
+
+  renderStationGrid();
+  renderDualRoute();
+  renderTimetable();
+  renderStationAreaGuide();
+  updateMenuSpotCards();
+  setupSimpleMapInteraction();
+  setupContentSwipe();
+  updateDynamicBg("gate");
+
+  setTimeout(hideSplashScreen, 1500);
 }
 init().catch(console.error);
