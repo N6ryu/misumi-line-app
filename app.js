@@ -638,7 +638,9 @@ const routeSide=t=>(t.derivedDirection||t.rawDirection)==="上り"?"up":"down";
 
 function trainChip(t){
   const side=routeSide(t);
-  const icon="./assets/student_train.webp?v=20261213";
+  const icon = side === "up"
+    ? "./assets/student_train_up.webp?v=20261213"
+    : "./assets/student_train_down.webp?v=20261213";
   const isWaiting=t.operationalState==="出発待ち";
   const state=isWaiting?`出発待ち ${t.inferredDeparture||""}`.trim():"";
   const dirLabel=side==="up"?"↑：上り方面":"↓：下り方面";
@@ -649,6 +651,7 @@ function trainChip(t){
     </span>
     ${state?`<span class="train-chip-copy"><strong>${state}</strong></span>`:""}
   </button>`;
+}
 }
 }
 
