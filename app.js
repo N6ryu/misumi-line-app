@@ -1342,8 +1342,8 @@ async function init() {
   setTimeout(hideSplashScreen, 1500);
   document.getElementById("splashScreen")?.addEventListener("click", hideSplashScreen);
 
-  if (!loadedTrains.length && typeof mockTrains !== "undefined" && Array.isArray(mockTrains)) {
-    loadedTrains = mockTrains;
+  if (!loadedTrains.length && typeof trains !== "undefined" && Array.isArray(trains)) {
+    loadedTrains = trains;
   }
 
   try {
