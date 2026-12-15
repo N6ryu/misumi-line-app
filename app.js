@@ -639,8 +639,8 @@ const routeSide=t=>(t.derivedDirection||t.rawDirection)==="上り"?"up":"down";
 function trainChip(t){
   const side=routeSide(t);
   const icon = side === "up"
-    ? "./assets/student_train.webp?v=20261213"
-    : "./assets/red_train.webp?v=20261213";
+    ? "./assets/student_train.webp?v=20261215"
+    : "./assets/red_train.webp?v=20261215";
   const isWaiting=t.operationalState==="出発待ち";
   const state=isWaiting?`出発待ち ${t.inferredDeparture||""}`.trim():"";
   const dirLabel=side==="up"?"↑：上り方面":"↓：下り方面";
@@ -902,8 +902,8 @@ markers.innerHTML=loadedTrains.map(t=>{
     const p=mapScreenPoint(t.latitude,t.longitude);
     const side=routeSide(t);
     const icon = side === "up"
-      ? "./assets/student_train.webp?v=20261213"
-      : "./assets/red_train.webp?v=20261213";
+      ? "./assets/student_train.webp?v=20261215"
+      : "./assets/red_train.webp?v=20261215";
     const dirLabel = side === "up" ? "↑：上り方面" : "↓：下り方面";
     const dirTitle = side === "up" ? "上り（熊本方面）" : "下り（三角方面）";
     const label=t.operationalState==="出発待ち" ? `出発待ち ${t.inferredDeparture||""}`.trim() : "";
