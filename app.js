@@ -1373,3 +1373,24 @@ async function init() {
   }
 }
 init().catch(console.error);
+/* =========================================================
+   4文字駅名（石打ダム・肥後長浜）の変な改行を防ぐ調整
+   ========================================================= */
+
+/* 中央カラム（駅名エリア）を広げて4文字駅名が1行に収まるようにする */
+.route-node {
+  grid-template-columns: minmax(0, 1fr) minmax(92px, auto) minmax(0, 1fr);
+}
+
+/* 駅名の途中改行を禁止（常に1行で表示） */
+.center-station strong {
+  white-space: nowrap;
+  word-break: keep-all;
+  line-height: 1.25;
+}
+
+/* 文字サイズが「大」「特大」のときだけ、駅名文字の最大サイズを少し抑えて収まりをよくする */
+:root[style*="--font-scale: 1.26"] .center-station strong,
+:root[style*="--font-scale: 1.42"] .center-station strong {
+  font-size: clamp(0.82rem, 3.4vw, 1.05rem);
+}
